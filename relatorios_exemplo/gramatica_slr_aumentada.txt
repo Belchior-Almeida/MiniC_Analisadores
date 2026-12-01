@@ -1,0 +1,65 @@
+GRAMÁTICA SLR(1) aumentada
+Inicial: Programa_aumentado
+Não terminais: Atribuicao Bloco Comando Condicional Declaracao E Expr Igualdade Inicializacao Lista Ou ParaCondicao ParaInicio ParaPasso Primario Produto Programa Programa_aumentado Relacao Repeticao Senao Soma Tipo Unario
+Terminais: ! != % && ( ) * + - / ; < <= = == > >= do double else float for id if int main num_int num_real return while { || }
+Vazio: ε; marcador de fim: $
+
+p0: Programa_aumentado -> Programa
+p1: Programa -> int main ( ) Bloco
+p2: Bloco -> { Lista }
+p3: Comando -> Declaracao ;
+p4: Comando -> Atribuicao ;
+p5: Comando -> Condicional
+p6: Comando -> Repeticao
+p7: Comando -> return Expr ;
+p8: Comando -> Bloco
+p9: Declaracao -> Tipo id Inicializacao
+p10: Tipo -> int
+p11: Tipo -> float
+p12: Tipo -> double
+p13: Inicializacao -> = Expr
+p14: Inicializacao -> ε
+p15: Atribuicao -> id = Expr
+p16: Condicional -> if ( Expr ) Bloco Senao
+p17: Senao -> else Bloco
+p18: Senao -> ε
+p19: Repeticao -> while ( Expr ) Bloco
+p20: Repeticao -> do Bloco while ( Expr ) ;
+p21: Repeticao -> for ( ParaInicio ; ParaCondicao ; ParaPasso ) Bloco
+p22: ParaInicio -> Declaracao
+p23: ParaInicio -> Atribuicao
+p24: ParaInicio -> ε
+p25: ParaCondicao -> Expr
+p26: ParaCondicao -> ε
+p27: ParaPasso -> Atribuicao
+p28: ParaPasso -> ε
+p29: Expr -> Ou
+p30: Lista -> Lista Comando
+p31: Lista -> ε
+p32: Ou -> Ou || E
+p33: Ou -> E
+p34: E -> E && Igualdade
+p35: E -> Igualdade
+p36: Igualdade -> Igualdade == Relacao
+p37: Igualdade -> Igualdade != Relacao
+p38: Igualdade -> Relacao
+p39: Relacao -> Relacao < Soma
+p40: Relacao -> Relacao <= Soma
+p41: Relacao -> Relacao > Soma
+p42: Relacao -> Relacao >= Soma
+p43: Relacao -> Soma
+p44: Soma -> Soma + Produto
+p45: Soma -> Soma - Produto
+p46: Soma -> Produto
+p47: Produto -> Produto * Unario
+p48: Produto -> Produto / Unario
+p49: Produto -> Produto % Unario
+p50: Produto -> Unario
+p51: Unario -> ! Unario
+p52: Unario -> - Unario
+p53: Unario -> + Unario
+p54: Unario -> Primario
+p55: Primario -> id
+p56: Primario -> num_int
+p57: Primario -> num_real
+p58: Primario -> ( Expr )

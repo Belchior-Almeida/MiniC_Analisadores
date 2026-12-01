@@ -1,0 +1,9 @@
+Produções LL(1): 64
+Células LL(1) preenchidas: 173
+Estados LR(0): 111
+Células ACTION preenchidas: 736
+Células GOTO preenchidas: 153
+Conflitos LL(1): 0
+Conflitos SLR(1): 0
+A construção lança GrammarConflict se houver conflito.
+

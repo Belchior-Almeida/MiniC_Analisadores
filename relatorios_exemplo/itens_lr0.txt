@@ -1,0 +1,1264 @@
+COLEÇÃO CANÔNICA LR(0)
+
+I0
+  p0: Programa_aumentado -> · Programa
+  p1: Programa -> · int main ( ) Bloco
+  GOTO(I0, Programa) = I1
+  GOTO(I0, int) = I2
+
+I1
+  p0: Programa_aumentado -> Programa ·
+
+I2
+  p1: Programa -> int · main ( ) Bloco
+  GOTO(I2, main) = I3
+
+I3
+  p1: Programa -> int main · ( ) Bloco
+  GOTO(I3, () = I4
+
+I4
+  p1: Programa -> int main ( · ) Bloco
+  GOTO(I4, )) = I5
+
+I5
+  p1: Programa -> int main ( ) · Bloco
+  p2: Bloco -> · { Lista }
+  GOTO(I5, Bloco) = I6
+  GOTO(I5, {) = I7
+
+I6
+  p1: Programa -> int main ( ) Bloco ·
+
+I7
+  p2: Bloco -> { · Lista }
+  p30: Lista -> · Lista Comando
+  p31: Lista -> ·
+  GOTO(I7, Lista) = I8
+
+I8
+  p2: Bloco -> · { Lista }
+  p2: Bloco -> { Lista · }
+  p3: Comando -> · Declaracao ;
+  p4: Comando -> · Atribuicao ;
+  p5: Comando -> · Condicional
+  p6: Comando -> · Repeticao
+  p7: Comando -> · return Expr ;
+  p8: Comando -> · Bloco
+  p9: Declaracao -> · Tipo id Inicializacao
+  p10: Tipo -> · int
+  p11: Tipo -> · float
+  p12: Tipo -> · double
+  p15: Atribuicao -> · id = Expr
+  p16: Condicional -> · if ( Expr ) Bloco Senao
+  p19: Repeticao -> · while ( Expr ) Bloco
+  p20: Repeticao -> · do Bloco while ( Expr ) ;
+  p21: Repeticao -> · for ( ParaInicio ; ParaCondicao ; ParaPasso ) Bloco
+  p30: Lista -> Lista · Comando
+  GOTO(I8, Atribuicao) = I9
+  GOTO(I8, Bloco) = I10
+  GOTO(I8, Comando) = I11
+  GOTO(I8, Condicional) = I12
+  GOTO(I8, Declaracao) = I13
+  GOTO(I8, Repeticao) = I14
+  GOTO(I8, Tipo) = I15
+  GOTO(I8, do) = I16
+  GOTO(I8, double) = I17
+  GOTO(I8, float) = I18
+  GOTO(I8, for) = I19
+  GOTO(I8, id) = I20
+  GOTO(I8, if) = I21
+  GOTO(I8, int) = I22
+  GOTO(I8, return) = I23
+  GOTO(I8, while) = I24
+  GOTO(I8, {) = I7
+  GOTO(I8, }) = I25
+
+I9
+  p4: Comando -> Atribuicao · ;
+  GOTO(I9, ;) = I26
+
+I10
+  p8: Comando -> Bloco ·
+
+I11
+  p30: Lista -> Lista Comando ·
+
+I12
+  p5: Comando -> Condicional ·
+
+I13
+  p3: Comando -> Declaracao · ;
+  GOTO(I13, ;) = I27
+
+I14
+  p6: Comando -> Repeticao ·
+
+I15
+  p9: Declaracao -> Tipo · id Inicializacao
+  GOTO(I15, id) = I28
+
+I16
+  p2: Bloco -> · { Lista }
+  p20: Repeticao -> do · Bloco while ( Expr ) ;
+  GOTO(I16, Bloco) = I29
+  GOTO(I16, {) = I7
+
+I17
+  p12: Tipo -> double ·
+
+I18
+  p11: Tipo -> float ·
+
+I19
+  p21: Repeticao -> for · ( ParaInicio ; ParaCondicao ; ParaPasso ) Bloco
+  GOTO(I19, () = I30
+
+I20
+  p15: Atribuicao -> id · = Expr
+  GOTO(I20, =) = I31
+
+I21
+  p16: Condicional -> if · ( Expr ) Bloco Senao
+  GOTO(I21, () = I32
+
+I22
+  p10: Tipo -> int ·
+
+I23
+  p7: Comando -> return · Expr ;
+  p29: Expr -> · Ou
+  p32: Ou -> · Ou || E
+  p33: Ou -> · E
+  p34: E -> · E && Igualdade
+  p35: E -> · Igualdade
+  p36: Igualdade -> · Igualdade == Relacao
+  p37: Igualdade -> · Igualdade != Relacao
+  p38: Igualdade -> · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I23, !) = I33
+  GOTO(I23, () = I34
+  GOTO(I23, +) = I35
+  GOTO(I23, -) = I36
+  GOTO(I23, E) = I37
+  GOTO(I23, Expr) = I38
+  GOTO(I23, Igualdade) = I39
+  GOTO(I23, Ou) = I40
+  GOTO(I23, Primario) = I41
+  GOTO(I23, Produto) = I42
+  GOTO(I23, Relacao) = I43
+  GOTO(I23, Soma) = I44
+  GOTO(I23, Unario) = I45
+  GOTO(I23, id) = I46
+  GOTO(I23, num_int) = I47
+  GOTO(I23, num_real) = I48
+
+I24
+  p19: Repeticao -> while · ( Expr ) Bloco
+  GOTO(I24, () = I49
+
+I25
+  p2: Bloco -> { Lista } ·
+
+I26
+  p4: Comando -> Atribuicao ; ·
+
+I27
+  p3: Comando -> Declaracao ; ·
+
+I28
+  p9: Declaracao -> Tipo id · Inicializacao
+  p13: Inicializacao -> · = Expr
+  p14: Inicializacao -> ·
+  GOTO(I28, =) = I50
+  GOTO(I28, Inicializacao) = I51
+
+I29
+  p20: Repeticao -> do Bloco · while ( Expr ) ;
+  GOTO(I29, while) = I52
+
+I30
+  p9: Declaracao -> · Tipo id Inicializacao
+  p10: Tipo -> · int
+  p11: Tipo -> · float
+  p12: Tipo -> · double
+  p15: Atribuicao -> · id = Expr
+  p21: Repeticao -> for ( · ParaInicio ; ParaCondicao ; ParaPasso ) Bloco
+  p22: ParaInicio -> · Declaracao
+  p23: ParaInicio -> · Atribuicao
+  p24: ParaInicio -> ·
+  GOTO(I30, Atribuicao) = I53
+  GOTO(I30, Declaracao) = I54
+  GOTO(I30, ParaInicio) = I55
+  GOTO(I30, Tipo) = I15
+  GOTO(I30, double) = I17
+  GOTO(I30, float) = I18
+  GOTO(I30, id) = I20
+  GOTO(I30, int) = I22
+
+I31
+  p15: Atribuicao -> id = · Expr
+  p29: Expr -> · Ou
+  p32: Ou -> · Ou || E
+  p33: Ou -> · E
+  p34: E -> · E && Igualdade
+  p35: E -> · Igualdade
+  p36: Igualdade -> · Igualdade == Relacao
+  p37: Igualdade -> · Igualdade != Relacao
+  p38: Igualdade -> · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I31, !) = I33
+  GOTO(I31, () = I34
+  GOTO(I31, +) = I35
+  GOTO(I31, -) = I36
+  GOTO(I31, E) = I37
+  GOTO(I31, Expr) = I56
+  GOTO(I31, Igualdade) = I39
+  GOTO(I31, Ou) = I40
+  GOTO(I31, Primario) = I41
+  GOTO(I31, Produto) = I42
+  GOTO(I31, Relacao) = I43
+  GOTO(I31, Soma) = I44
+  GOTO(I31, Unario) = I45
+  GOTO(I31, id) = I46
+  GOTO(I31, num_int) = I47
+  GOTO(I31, num_real) = I48
+
+I32
+  p16: Condicional -> if ( · Expr ) Bloco Senao
+  p29: Expr -> · Ou
+  p32: Ou -> · Ou || E
+  p33: Ou -> · E
+  p34: E -> · E && Igualdade
+  p35: E -> · Igualdade
+  p36: Igualdade -> · Igualdade == Relacao
+  p37: Igualdade -> · Igualdade != Relacao
+  p38: Igualdade -> · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I32, !) = I33
+  GOTO(I32, () = I34
+  GOTO(I32, +) = I35
+  GOTO(I32, -) = I36
+  GOTO(I32, E) = I37
+  GOTO(I32, Expr) = I57
+  GOTO(I32, Igualdade) = I39
+  GOTO(I32, Ou) = I40
+  GOTO(I32, Primario) = I41
+  GOTO(I32, Produto) = I42
+  GOTO(I32, Relacao) = I43
+  GOTO(I32, Soma) = I44
+  GOTO(I32, Unario) = I45
+  GOTO(I32, id) = I46
+  GOTO(I32, num_int) = I47
+  GOTO(I32, num_real) = I48
+
+I33
+  p51: Unario -> · ! Unario
+  p51: Unario -> ! · Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I33, !) = I33
+  GOTO(I33, () = I34
+  GOTO(I33, +) = I35
+  GOTO(I33, -) = I36
+  GOTO(I33, Primario) = I41
+  GOTO(I33, Unario) = I58
+  GOTO(I33, id) = I46
+  GOTO(I33, num_int) = I47
+  GOTO(I33, num_real) = I48
+
+I34
+  p29: Expr -> · Ou
+  p32: Ou -> · Ou || E
+  p33: Ou -> · E
+  p34: E -> · E && Igualdade
+  p35: E -> · Igualdade
+  p36: Igualdade -> · Igualdade == Relacao
+  p37: Igualdade -> · Igualdade != Relacao
+  p38: Igualdade -> · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  p58: Primario -> ( · Expr )
+  GOTO(I34, !) = I33
+  GOTO(I34, () = I34
+  GOTO(I34, +) = I35
+  GOTO(I34, -) = I36
+  GOTO(I34, E) = I37
+  GOTO(I34, Expr) = I59
+  GOTO(I34, Igualdade) = I39
+  GOTO(I34, Ou) = I40
+  GOTO(I34, Primario) = I41
+  GOTO(I34, Produto) = I42
+  GOTO(I34, Relacao) = I43
+  GOTO(I34, Soma) = I44
+  GOTO(I34, Unario) = I45
+  GOTO(I34, id) = I46
+  GOTO(I34, num_int) = I47
+  GOTO(I34, num_real) = I48
+
+I35
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p53: Unario -> + · Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I35, !) = I33
+  GOTO(I35, () = I34
+  GOTO(I35, +) = I35
+  GOTO(I35, -) = I36
+  GOTO(I35, Primario) = I41
+  GOTO(I35, Unario) = I60
+  GOTO(I35, id) = I46
+  GOTO(I35, num_int) = I47
+  GOTO(I35, num_real) = I48
+
+I36
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p52: Unario -> - · Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I36, !) = I33
+  GOTO(I36, () = I34
+  GOTO(I36, +) = I35
+  GOTO(I36, -) = I36
+  GOTO(I36, Primario) = I41
+  GOTO(I36, Unario) = I61
+  GOTO(I36, id) = I46
+  GOTO(I36, num_int) = I47
+  GOTO(I36, num_real) = I48
+
+I37
+  p33: Ou -> E ·
+  p34: E -> E · && Igualdade
+  GOTO(I37, &&) = I62
+
+I38
+  p7: Comando -> return Expr · ;
+  GOTO(I38, ;) = I63
+
+I39
+  p35: E -> Igualdade ·
+  p36: Igualdade -> Igualdade · == Relacao
+  p37: Igualdade -> Igualdade · != Relacao
+  GOTO(I39, !=) = I64
+  GOTO(I39, ==) = I65
+
+I40
+  p29: Expr -> Ou ·
+  p32: Ou -> Ou · || E
+  GOTO(I40, ||) = I66
+
+I41
+  p54: Unario -> Primario ·
+
+I42
+  p46: Soma -> Produto ·
+  p47: Produto -> Produto · * Unario
+  p48: Produto -> Produto · / Unario
+  p49: Produto -> Produto · % Unario
+  GOTO(I42, %) = I67
+  GOTO(I42, *) = I68
+  GOTO(I42, /) = I69
+
+I43
+  p38: Igualdade -> Relacao ·
+  p39: Relacao -> Relacao · < Soma
+  p40: Relacao -> Relacao · <= Soma
+  p41: Relacao -> Relacao · > Soma
+  p42: Relacao -> Relacao · >= Soma
+  GOTO(I43, <) = I70
+  GOTO(I43, <=) = I71
+  GOTO(I43, >) = I72
+  GOTO(I43, >=) = I73
+
+I44
+  p43: Relacao -> Soma ·
+  p44: Soma -> Soma · + Produto
+  p45: Soma -> Soma · - Produto
+  GOTO(I44, +) = I74
+  GOTO(I44, -) = I75
+
+I45
+  p50: Produto -> Unario ·
+
+I46
+  p55: Primario -> id ·
+
+I47
+  p56: Primario -> num_int ·
+
+I48
+  p57: Primario -> num_real ·
+
+I49
+  p19: Repeticao -> while ( · Expr ) Bloco
+  p29: Expr -> · Ou
+  p32: Ou -> · Ou || E
+  p33: Ou -> · E
+  p34: E -> · E && Igualdade
+  p35: E -> · Igualdade
+  p36: Igualdade -> · Igualdade == Relacao
+  p37: Igualdade -> · Igualdade != Relacao
+  p38: Igualdade -> · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I49, !) = I33
+  GOTO(I49, () = I34
+  GOTO(I49, +) = I35
+  GOTO(I49, -) = I36
+  GOTO(I49, E) = I37
+  GOTO(I49, Expr) = I76
+  GOTO(I49, Igualdade) = I39
+  GOTO(I49, Ou) = I40
+  GOTO(I49, Primario) = I41
+  GOTO(I49, Produto) = I42
+  GOTO(I49, Relacao) = I43
+  GOTO(I49, Soma) = I44
+  GOTO(I49, Unario) = I45
+  GOTO(I49, id) = I46
+  GOTO(I49, num_int) = I47
+  GOTO(I49, num_real) = I48
+
+I50
+  p13: Inicializacao -> = · Expr
+  p29: Expr -> · Ou
+  p32: Ou -> · Ou || E
+  p33: Ou -> · E
+  p34: E -> · E && Igualdade
+  p35: E -> · Igualdade
+  p36: Igualdade -> · Igualdade == Relacao
+  p37: Igualdade -> · Igualdade != Relacao
+  p38: Igualdade -> · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I50, !) = I33
+  GOTO(I50, () = I34
+  GOTO(I50, +) = I35
+  GOTO(I50, -) = I36
+  GOTO(I50, E) = I37
+  GOTO(I50, Expr) = I77
+  GOTO(I50, Igualdade) = I39
+  GOTO(I50, Ou) = I40
+  GOTO(I50, Primario) = I41
+  GOTO(I50, Produto) = I42
+  GOTO(I50, Relacao) = I43
+  GOTO(I50, Soma) = I44
+  GOTO(I50, Unario) = I45
+  GOTO(I50, id) = I46
+  GOTO(I50, num_int) = I47
+  GOTO(I50, num_real) = I48
+
+I51
+  p9: Declaracao -> Tipo id Inicializacao ·
+
+I52
+  p20: Repeticao -> do Bloco while · ( Expr ) ;
+  GOTO(I52, () = I78
+
+I53
+  p23: ParaInicio -> Atribuicao ·
+
+I54
+  p22: ParaInicio -> Declaracao ·
+
+I55
+  p21: Repeticao -> for ( ParaInicio · ; ParaCondicao ; ParaPasso ) Bloco
+  GOTO(I55, ;) = I79
+
+I56
+  p15: Atribuicao -> id = Expr ·
+
+I57
+  p16: Condicional -> if ( Expr · ) Bloco Senao
+  GOTO(I57, )) = I80
+
+I58
+  p51: Unario -> ! Unario ·
+
+I59
+  p58: Primario -> ( Expr · )
+  GOTO(I59, )) = I81
+
+I60
+  p53: Unario -> + Unario ·
+
+I61
+  p52: Unario -> - Unario ·
+
+I62
+  p34: E -> E && · Igualdade
+  p36: Igualdade -> · Igualdade == Relacao
+  p37: Igualdade -> · Igualdade != Relacao
+  p38: Igualdade -> · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I62, !) = I33
+  GOTO(I62, () = I34
+  GOTO(I62, +) = I35
+  GOTO(I62, -) = I36
+  GOTO(I62, Igualdade) = I82
+  GOTO(I62, Primario) = I41
+  GOTO(I62, Produto) = I42
+  GOTO(I62, Relacao) = I43
+  GOTO(I62, Soma) = I44
+  GOTO(I62, Unario) = I45
+  GOTO(I62, id) = I46
+  GOTO(I62, num_int) = I47
+  GOTO(I62, num_real) = I48
+
+I63
+  p7: Comando -> return Expr ; ·
+
+I64
+  p37: Igualdade -> Igualdade != · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I64, !) = I33
+  GOTO(I64, () = I34
+  GOTO(I64, +) = I35
+  GOTO(I64, -) = I36
+  GOTO(I64, Primario) = I41
+  GOTO(I64, Produto) = I42
+  GOTO(I64, Relacao) = I83
+  GOTO(I64, Soma) = I44
+  GOTO(I64, Unario) = I45
+  GOTO(I64, id) = I46
+  GOTO(I64, num_int) = I47
+  GOTO(I64, num_real) = I48
+
+I65
+  p36: Igualdade -> Igualdade == · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I65, !) = I33
+  GOTO(I65, () = I34
+  GOTO(I65, +) = I35
+  GOTO(I65, -) = I36
+  GOTO(I65, Primario) = I41
+  GOTO(I65, Produto) = I42
+  GOTO(I65, Relacao) = I84
+  GOTO(I65, Soma) = I44
+  GOTO(I65, Unario) = I45
+  GOTO(I65, id) = I46
+  GOTO(I65, num_int) = I47
+  GOTO(I65, num_real) = I48
+
+I66
+  p32: Ou -> Ou || · E
+  p34: E -> · E && Igualdade
+  p35: E -> · Igualdade
+  p36: Igualdade -> · Igualdade == Relacao
+  p37: Igualdade -> · Igualdade != Relacao
+  p38: Igualdade -> · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I66, !) = I33
+  GOTO(I66, () = I34
+  GOTO(I66, +) = I35
+  GOTO(I66, -) = I36
+  GOTO(I66, E) = I85
+  GOTO(I66, Igualdade) = I39
+  GOTO(I66, Primario) = I41
+  GOTO(I66, Produto) = I42
+  GOTO(I66, Relacao) = I43
+  GOTO(I66, Soma) = I44
+  GOTO(I66, Unario) = I45
+  GOTO(I66, id) = I46
+  GOTO(I66, num_int) = I47
+  GOTO(I66, num_real) = I48
+
+I67
+  p49: Produto -> Produto % · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I67, !) = I33
+  GOTO(I67, () = I34
+  GOTO(I67, +) = I35
+  GOTO(I67, -) = I36
+  GOTO(I67, Primario) = I41
+  GOTO(I67, Unario) = I86
+  GOTO(I67, id) = I46
+  GOTO(I67, num_int) = I47
+  GOTO(I67, num_real) = I48
+
+I68
+  p47: Produto -> Produto * · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I68, !) = I33
+  GOTO(I68, () = I34
+  GOTO(I68, +) = I35
+  GOTO(I68, -) = I36
+  GOTO(I68, Primario) = I41
+  GOTO(I68, Unario) = I87
+  GOTO(I68, id) = I46
+  GOTO(I68, num_int) = I47
+  GOTO(I68, num_real) = I48
+
+I69
+  p48: Produto -> Produto / · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I69, !) = I33
+  GOTO(I69, () = I34
+  GOTO(I69, +) = I35
+  GOTO(I69, -) = I36
+  GOTO(I69, Primario) = I41
+  GOTO(I69, Unario) = I88
+  GOTO(I69, id) = I46
+  GOTO(I69, num_int) = I47
+  GOTO(I69, num_real) = I48
+
+I70
+  p39: Relacao -> Relacao < · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I70, !) = I33
+  GOTO(I70, () = I34
+  GOTO(I70, +) = I35
+  GOTO(I70, -) = I36
+  GOTO(I70, Primario) = I41
+  GOTO(I70, Produto) = I42
+  GOTO(I70, Soma) = I89
+  GOTO(I70, Unario) = I45
+  GOTO(I70, id) = I46
+  GOTO(I70, num_int) = I47
+  GOTO(I70, num_real) = I48
+
+I71
+  p40: Relacao -> Relacao <= · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I71, !) = I33
+  GOTO(I71, () = I34
+  GOTO(I71, +) = I35
+  GOTO(I71, -) = I36
+  GOTO(I71, Primario) = I41
+  GOTO(I71, Produto) = I42
+  GOTO(I71, Soma) = I90
+  GOTO(I71, Unario) = I45
+  GOTO(I71, id) = I46
+  GOTO(I71, num_int) = I47
+  GOTO(I71, num_real) = I48
+
+I72
+  p41: Relacao -> Relacao > · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I72, !) = I33
+  GOTO(I72, () = I34
+  GOTO(I72, +) = I35
+  GOTO(I72, -) = I36
+  GOTO(I72, Primario) = I41
+  GOTO(I72, Produto) = I42
+  GOTO(I72, Soma) = I91
+  GOTO(I72, Unario) = I45
+  GOTO(I72, id) = I46
+  GOTO(I72, num_int) = I47
+  GOTO(I72, num_real) = I48
+
+I73
+  p42: Relacao -> Relacao >= · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I73, !) = I33
+  GOTO(I73, () = I34
+  GOTO(I73, +) = I35
+  GOTO(I73, -) = I36
+  GOTO(I73, Primario) = I41
+  GOTO(I73, Produto) = I42
+  GOTO(I73, Soma) = I92
+  GOTO(I73, Unario) = I45
+  GOTO(I73, id) = I46
+  GOTO(I73, num_int) = I47
+  GOTO(I73, num_real) = I48
+
+I74
+  p44: Soma -> Soma + · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I74, !) = I33
+  GOTO(I74, () = I34
+  GOTO(I74, +) = I35
+  GOTO(I74, -) = I36
+  GOTO(I74, Primario) = I41
+  GOTO(I74, Produto) = I93
+  GOTO(I74, Unario) = I45
+  GOTO(I74, id) = I46
+  GOTO(I74, num_int) = I47
+  GOTO(I74, num_real) = I48
+
+I75
+  p45: Soma -> Soma - · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I75, !) = I33
+  GOTO(I75, () = I34
+  GOTO(I75, +) = I35
+  GOTO(I75, -) = I36
+  GOTO(I75, Primario) = I41
+  GOTO(I75, Produto) = I94
+  GOTO(I75, Unario) = I45
+  GOTO(I75, id) = I46
+  GOTO(I75, num_int) = I47
+  GOTO(I75, num_real) = I48
+
+I76
+  p19: Repeticao -> while ( Expr · ) Bloco
+  GOTO(I76, )) = I95
+
+I77
+  p13: Inicializacao -> = Expr ·
+
+I78
+  p20: Repeticao -> do Bloco while ( · Expr ) ;
+  p29: Expr -> · Ou
+  p32: Ou -> · Ou || E
+  p33: Ou -> · E
+  p34: E -> · E && Igualdade
+  p35: E -> · Igualdade
+  p36: Igualdade -> · Igualdade == Relacao
+  p37: Igualdade -> · Igualdade != Relacao
+  p38: Igualdade -> · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I78, !) = I33
+  GOTO(I78, () = I34
+  GOTO(I78, +) = I35
+  GOTO(I78, -) = I36
+  GOTO(I78, E) = I37
+  GOTO(I78, Expr) = I96
+  GOTO(I78, Igualdade) = I39
+  GOTO(I78, Ou) = I40
+  GOTO(I78, Primario) = I41
+  GOTO(I78, Produto) = I42
+  GOTO(I78, Relacao) = I43
+  GOTO(I78, Soma) = I44
+  GOTO(I78, Unario) = I45
+  GOTO(I78, id) = I46
+  GOTO(I78, num_int) = I47
+  GOTO(I78, num_real) = I48
+
+I79
+  p21: Repeticao -> for ( ParaInicio ; · ParaCondicao ; ParaPasso ) Bloco
+  p25: ParaCondicao -> · Expr
+  p26: ParaCondicao -> ·
+  p29: Expr -> · Ou
+  p32: Ou -> · Ou || E
+  p33: Ou -> · E
+  p34: E -> · E && Igualdade
+  p35: E -> · Igualdade
+  p36: Igualdade -> · Igualdade == Relacao
+  p37: Igualdade -> · Igualdade != Relacao
+  p38: Igualdade -> · Relacao
+  p39: Relacao -> · Relacao < Soma
+  p40: Relacao -> · Relacao <= Soma
+  p41: Relacao -> · Relacao > Soma
+  p42: Relacao -> · Relacao >= Soma
+  p43: Relacao -> · Soma
+  p44: Soma -> · Soma + Produto
+  p45: Soma -> · Soma - Produto
+  p46: Soma -> · Produto
+  p47: Produto -> · Produto * Unario
+  p48: Produto -> · Produto / Unario
+  p49: Produto -> · Produto % Unario
+  p50: Produto -> · Unario
+  p51: Unario -> · ! Unario
+  p52: Unario -> · - Unario
+  p53: Unario -> · + Unario
+  p54: Unario -> · Primario
+  p55: Primario -> · id
+  p56: Primario -> · num_int
+  p57: Primario -> · num_real
+  p58: Primario -> · ( Expr )
+  GOTO(I79, !) = I33
+  GOTO(I79, () = I34
+  GOTO(I79, +) = I35
+  GOTO(I79, -) = I36
+  GOTO(I79, E) = I37
+  GOTO(I79, Expr) = I97
+  GOTO(I79, Igualdade) = I39
+  GOTO(I79, Ou) = I40
+  GOTO(I79, ParaCondicao) = I98
+  GOTO(I79, Primario) = I41
+  GOTO(I79, Produto) = I42
+  GOTO(I79, Relacao) = I43
+  GOTO(I79, Soma) = I44
+  GOTO(I79, Unario) = I45
+  GOTO(I79, id) = I46
+  GOTO(I79, num_int) = I47
+  GOTO(I79, num_real) = I48
+
+I80
+  p2: Bloco -> · { Lista }
+  p16: Condicional -> if ( Expr ) · Bloco Senao
+  GOTO(I80, Bloco) = I99
+  GOTO(I80, {) = I7
+
+I81
+  p58: Primario -> ( Expr ) ·
+
+I82
+  p34: E -> E && Igualdade ·
+  p36: Igualdade -> Igualdade · == Relacao
+  p37: Igualdade -> Igualdade · != Relacao
+  GOTO(I82, !=) = I64
+  GOTO(I82, ==) = I65
+
+I83
+  p37: Igualdade -> Igualdade != Relacao ·
+  p39: Relacao -> Relacao · < Soma
+  p40: Relacao -> Relacao · <= Soma
+  p41: Relacao -> Relacao · > Soma
+  p42: Relacao -> Relacao · >= Soma
+  GOTO(I83, <) = I70
+  GOTO(I83, <=) = I71
+  GOTO(I83, >) = I72
+  GOTO(I83, >=) = I73
+
+I84
+  p36: Igualdade -> Igualdade == Relacao ·
+  p39: Relacao -> Relacao · < Soma
+  p40: Relacao -> Relacao · <= Soma
+  p41: Relacao -> Relacao · > Soma
+  p42: Relacao -> Relacao · >= Soma
+  GOTO(I84, <) = I70
+  GOTO(I84, <=) = I71
+  GOTO(I84, >) = I72
+  GOTO(I84, >=) = I73
+
+I85
+  p32: Ou -> Ou || E ·
+  p34: E -> E · && Igualdade
+  GOTO(I85, &&) = I62
+
+I86
+  p49: Produto -> Produto % Unario ·
+
+I87
+  p47: Produto -> Produto * Unario ·
+
+I88
+  p48: Produto -> Produto / Unario ·
+
+I89
+  p39: Relacao -> Relacao < Soma ·
+  p44: Soma -> Soma · + Produto
+  p45: Soma -> Soma · - Produto
+  GOTO(I89, +) = I74
+  GOTO(I89, -) = I75
+
+I90
+  p40: Relacao -> Relacao <= Soma ·
+  p44: Soma -> Soma · + Produto
+  p45: Soma -> Soma · - Produto
+  GOTO(I90, +) = I74
+  GOTO(I90, -) = I75
+
+I91
+  p41: Relacao -> Relacao > Soma ·
+  p44: Soma -> Soma · + Produto
+  p45: Soma -> Soma · - Produto
+  GOTO(I91, +) = I74
+  GOTO(I91, -) = I75
+
+I92
+  p42: Relacao -> Relacao >= Soma ·
+  p44: Soma -> Soma · + Produto
+  p45: Soma -> Soma · - Produto
+  GOTO(I92, +) = I74
+  GOTO(I92, -) = I75
+
+I93
+  p44: Soma -> Soma + Produto ·
+  p47: Produto -> Produto · * Unario
+  p48: Produto -> Produto · / Unario
+  p49: Produto -> Produto · % Unario
+  GOTO(I93, %) = I67
+  GOTO(I93, *) = I68
+  GOTO(I93, /) = I69
+
+I94
+  p45: Soma -> Soma - Produto ·
+  p47: Produto -> Produto · * Unario
+  p48: Produto -> Produto · / Unario
+  p49: Produto -> Produto · % Unario
+  GOTO(I94, %) = I67
+  GOTO(I94, *) = I68
+  GOTO(I94, /) = I69
+
+I95
+  p2: Bloco -> · { Lista }
+  p19: Repeticao -> while ( Expr ) · Bloco
+  GOTO(I95, Bloco) = I100
+  GOTO(I95, {) = I7
+
+I96
+  p20: Repeticao -> do Bloco while ( Expr · ) ;
+  GOTO(I96, )) = I101
+
+I97
+  p25: ParaCondicao -> Expr ·
+
+I98
+  p21: Repeticao -> for ( ParaInicio ; ParaCondicao · ; ParaPasso ) Bloco
+  GOTO(I98, ;) = I102
+
+I99
+  p16: Condicional -> if ( Expr ) Bloco · Senao
+  p17: Senao -> · else Bloco
+  p18: Senao -> ·
+  GOTO(I99, Senao) = I103
+  GOTO(I99, else) = I104
+
+I100
+  p19: Repeticao -> while ( Expr ) Bloco ·
+
+I101
+  p20: Repeticao -> do Bloco while ( Expr ) · ;
+  GOTO(I101, ;) = I105
+
+I102
+  p15: Atribuicao -> · id = Expr
+  p21: Repeticao -> for ( ParaInicio ; ParaCondicao ; · ParaPasso ) Bloco
+  p27: ParaPasso -> · Atribuicao
+  p28: ParaPasso -> ·
+  GOTO(I102, Atribuicao) = I106
+  GOTO(I102, ParaPasso) = I107
+  GOTO(I102, id) = I20
+
+I103
+  p16: Condicional -> if ( Expr ) Bloco Senao ·
+
+I104
+  p2: Bloco -> · { Lista }
+  p17: Senao -> else · Bloco
+  GOTO(I104, Bloco) = I108
+  GOTO(I104, {) = I7
+
+I105
+  p20: Repeticao -> do Bloco while ( Expr ) ; ·
+
+I106
+  p27: ParaPasso -> Atribuicao ·
+
+I107
+  p21: Repeticao -> for ( ParaInicio ; ParaCondicao ; ParaPasso · ) Bloco
+  GOTO(I107, )) = I109
+
+I108
+  p17: Senao -> else Bloco ·
+
+I109
+  p2: Bloco -> · { Lista }
+  p21: Repeticao -> for ( ParaInicio ; ParaCondicao ; ParaPasso ) · Bloco
+  GOTO(I109, Bloco) = I110
+  GOTO(I109, {) = I7
+
+I110
+  p21: Repeticao -> for ( ParaInicio ; ParaCondicao ; ParaPasso ) Bloco ·

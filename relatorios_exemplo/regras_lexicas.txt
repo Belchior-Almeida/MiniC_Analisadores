@@ -1,0 +1,13 @@
+REGRAS LÉXICAS
+Identificador: [A-Za-z_][A-Za-z0-9_]*
+Inteiro decimal: (?:0|[1-9][0-9]*)
+Real decimal: (?:(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+)[fF]?
+Reservadas: do double else float for if int main return while
+Operadores: ! != % && * + - / < <= = == > >= ||
+Delimitadores: ( ) ; { }
+Ignorados: espaço, tabulação, quebras de linha, // e /* ... */.
+Maior operador primeiro. Sinal + ou - separado do número, salvo no expoente.
+Identificadores ASCII; palavras reservadas diferenciam maiúsculas de minúsculas.
+12abc, 1e+, 08, 0x10 e 1.2.3 são erros léxicos.
+Comentários de bloco não são aninhados. Coluna conta caracteres, tab vale 1.
+

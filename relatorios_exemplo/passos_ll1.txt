@@ -1,0 +1,312 @@
+PASSO | PILHA (topo à direita) | ENTRADA | AÇÃO
+1 | $ Programa | int main ( ) { int id = num_int ; float id = num_real ; double ... (72 tokens restantes) | p1: Programa -> int main ( ) Bloco
+2 | $ Bloco ) ( main int | int main ( ) { int id = num_int ; float id = num_real ; double ... (72 tokens restantes) | MATCH int ('int')
+3 | $ Bloco ) ( main | main ( ) { int id = num_int ; float id = num_real ; double id ... (71 tokens restantes) | MATCH main ('main')
+4 | $ Bloco ) ( | ( ) { int id = num_int ; float id = num_real ; double id ; ... (70 tokens restantes) | MATCH ( ('(')
+5 | $ Bloco ) | ) { int id = num_int ; float id = num_real ; double id ; id ... (69 tokens restantes) | MATCH ) (')')
+6 | $ Bloco | { int id = num_int ; float id = num_real ; double id ; id = ... (68 tokens restantes) | p2: Bloco -> { Lista }
+7 | $ } Lista { | { int id = num_int ; float id = num_real ; double id ; id = ... (68 tokens restantes) | MATCH { ('{')
+8 | $ } Lista | int id = num_int ; float id = num_real ; double id ; id = id ... (67 tokens restantes) | p30: Lista -> Comando Lista
+9 | $ } Lista Comando | int id = num_int ; float id = num_real ; double id ; id = id ... (67 tokens restantes) | p3: Comando -> Declaracao ;
+10 | $ } Lista ; Declaracao | int id = num_int ; float id = num_real ; double id ; id = id ... (67 tokens restantes) | p9: Declaracao -> Tipo id Inicializacao
+11 | $ } Lista ; Inicializacao id Tipo | int id = num_int ; float id = num_real ; double id ; id = id ... (67 tokens restantes) | p10: Tipo -> int
+12 | $ } Lista ; Inicializacao id int | int id = num_int ; float id = num_real ; double id ; id = id ... (67 tokens restantes) | MATCH int ('int')
+13 | $ } Lista ; Inicializacao id | id = num_int ; float id = num_real ; double id ; id = id * ... (66 tokens restantes) | MATCH id ('quantidade')
+14 | $ } Lista ; Inicializacao | = num_int ; float id = num_real ; double id ; id = id * id ... (65 tokens restantes) | p13: Inicializacao -> = Expr
+15 | $ } Lista ; Expr = | = num_int ; float id = num_real ; double id ; id = id * id ... (65 tokens restantes) | MATCH = ('=')
+16 | $ } Lista ; Expr | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | p29: Expr -> Ou
+17 | $ } Lista ; Ou | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | p32: Ou -> E OuResto
+18 | $ } Lista ; OuResto E | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | p35: E -> Igualdade EResto
+19 | $ } Lista ; OuResto EResto Igualdade | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | p38: Igualdade -> Relacao IgualdadeResto
+20 | $ } Lista ; OuResto EResto IgualdadeResto Relacao | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | p42: Relacao -> Soma RelacaoResto
+21 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto Soma | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | p48: Soma -> Produto SomaResto
+22 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | p52: Produto -> Unario ProdutoResto
+23 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | p60: Unario -> Primario
+24 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | p62: Primario -> num_int
+25 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto num_int | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | MATCH num_int ('3')
+26 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | p56: ProdutoResto -> ε
+27 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | p51: SomaResto -> ε
+28 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | p47: RelacaoResto -> ε
+29 | $ } Lista ; OuResto EResto IgualdadeResto | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | p41: IgualdadeResto -> ε
+30 | $ } Lista ; OuResto EResto | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | p37: EResto -> ε
+31 | $ } Lista ; OuResto | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | p34: OuResto -> ε
+32 | $ } Lista ; | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | MATCH ; (';')
+33 | $ } Lista | float id = num_real ; double id ; id = id * id + num_real ; ... (62 tokens restantes) | p30: Lista -> Comando Lista
+34 | $ } Lista Comando | float id = num_real ; double id ; id = id * id + num_real ; ... (62 tokens restantes) | p3: Comando -> Declaracao ;
+35 | $ } Lista ; Declaracao | float id = num_real ; double id ; id = id * id + num_real ; ... (62 tokens restantes) | p9: Declaracao -> Tipo id Inicializacao
+36 | $ } Lista ; Inicializacao id Tipo | float id = num_real ; double id ; id = id * id + num_real ; ... (62 tokens restantes) | p11: Tipo -> float
+37 | $ } Lista ; Inicializacao id float | float id = num_real ; double id ; id = id * id + num_real ; ... (62 tokens restantes) | MATCH float ('float')
+38 | $ } Lista ; Inicializacao id | id = num_real ; double id ; id = id * id + num_real ; if ... (61 tokens restantes) | MATCH id ('preco')
+39 | $ } Lista ; Inicializacao | = num_real ; double id ; id = id * id + num_real ; if ( ... (60 tokens restantes) | p13: Inicializacao -> = Expr
+40 | $ } Lista ; Expr = | = num_real ; double id ; id = id * id + num_real ; if ( ... (60 tokens restantes) | MATCH = ('=')
+41 | $ } Lista ; Expr | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | p29: Expr -> Ou
+42 | $ } Lista ; Ou | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | p32: Ou -> E OuResto
+43 | $ } Lista ; OuResto E | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | p35: E -> Igualdade EResto
+44 | $ } Lista ; OuResto EResto Igualdade | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | p38: Igualdade -> Relacao IgualdadeResto
+45 | $ } Lista ; OuResto EResto IgualdadeResto Relacao | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | p42: Relacao -> Soma RelacaoResto
+46 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto Soma | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | p48: Soma -> Produto SomaResto
+47 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | p52: Produto -> Unario ProdutoResto
+48 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | p60: Unario -> Primario
+49 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | p63: Primario -> num_real
+50 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto num_real | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | MATCH num_real ('12.5f')
+51 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | p56: ProdutoResto -> ε
+52 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | p51: SomaResto -> ε
+53 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | p47: RelacaoResto -> ε
+54 | $ } Lista ; OuResto EResto IgualdadeResto | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | p41: IgualdadeResto -> ε
+55 | $ } Lista ; OuResto EResto | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | p37: EResto -> ε
+56 | $ } Lista ; OuResto | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | p34: OuResto -> ε
+57 | $ } Lista ; | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | MATCH ; (';')
+58 | $ } Lista | double id ; id = id * id + num_real ; if ( id >= num_real ... (57 tokens restantes) | p30: Lista -> Comando Lista
+59 | $ } Lista Comando | double id ; id = id * id + num_real ; if ( id >= num_real ... (57 tokens restantes) | p3: Comando -> Declaracao ;
+60 | $ } Lista ; Declaracao | double id ; id = id * id + num_real ; if ( id >= num_real ... (57 tokens restantes) | p9: Declaracao -> Tipo id Inicializacao
+61 | $ } Lista ; Inicializacao id Tipo | double id ; id = id * id + num_real ; if ( id >= num_real ... (57 tokens restantes) | p12: Tipo -> double
+62 | $ } Lista ; Inicializacao id double | double id ; id = id * id + num_real ; if ( id >= num_real ... (57 tokens restantes) | MATCH double ('double')
+63 | $ } Lista ; Inicializacao id | id ; id = id * id + num_real ; if ( id >= num_real && ... (56 tokens restantes) | MATCH id ('total')
+64 | $ } Lista ; Inicializacao | ; id = id * id + num_real ; if ( id >= num_real && id ... (55 tokens restantes) | p14: Inicializacao -> ε
+65 | $ } Lista ; | ; id = id * id + num_real ; if ( id >= num_real && id ... (55 tokens restantes) | MATCH ; (';')
+66 | $ } Lista | id = id * id + num_real ; if ( id >= num_real && id != ... (54 tokens restantes) | p30: Lista -> Comando Lista
+67 | $ } Lista Comando | id = id * id + num_real ; if ( id >= num_real && id != ... (54 tokens restantes) | p4: Comando -> Atribuicao ;
+68 | $ } Lista ; Atribuicao | id = id * id + num_real ; if ( id >= num_real && id != ... (54 tokens restantes) | p15: Atribuicao -> id = Expr
+69 | $ } Lista ; Expr = id | id = id * id + num_real ; if ( id >= num_real && id != ... (54 tokens restantes) | MATCH id ('total')
+70 | $ } Lista ; Expr = | = id * id + num_real ; if ( id >= num_real && id != num_int ... (53 tokens restantes) | MATCH = ('=')
+71 | $ } Lista ; Expr | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | p29: Expr -> Ou
+72 | $ } Lista ; Ou | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | p32: Ou -> E OuResto
+73 | $ } Lista ; OuResto E | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | p35: E -> Igualdade EResto
+74 | $ } Lista ; OuResto EResto Igualdade | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | p38: Igualdade -> Relacao IgualdadeResto
+75 | $ } Lista ; OuResto EResto IgualdadeResto Relacao | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | p42: Relacao -> Soma RelacaoResto
+76 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto Soma | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | p48: Soma -> Produto SomaResto
+77 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | p52: Produto -> Unario ProdutoResto
+78 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | p60: Unario -> Primario
+79 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | p61: Primario -> id
+80 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto id | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | MATCH id ('quantidade')
+81 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | * id + num_real ; if ( id >= num_real && id != num_int ) { ... (51 tokens restantes) | p53: ProdutoResto -> * Unario ProdutoResto
+82 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario * | * id + num_real ; if ( id >= num_real && id != num_int ) { ... (51 tokens restantes) | MATCH * ('*')
+83 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | id + num_real ; if ( id >= num_real && id != num_int ) { id ... (50 tokens restantes) | p60: Unario -> Primario
+84 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | id + num_real ; if ( id >= num_real && id != num_int ) { id ... (50 tokens restantes) | p61: Primario -> id
+85 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto id | id + num_real ; if ( id >= num_real && id != num_int ) { id ... (50 tokens restantes) | MATCH id ('preco')
+86 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | + num_real ; if ( id >= num_real && id != num_int ) { id = ... (49 tokens restantes) | p56: ProdutoResto -> ε
+87 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | + num_real ; if ( id >= num_real && id != num_int ) { id = ... (49 tokens restantes) | p49: SomaResto -> + Produto SomaResto
+88 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto + | + num_real ; if ( id >= num_real && id != num_int ) { id = ... (49 tokens restantes) | MATCH + ('+')
+89 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | num_real ; if ( id >= num_real && id != num_int ) { id = id ... (48 tokens restantes) | p52: Produto -> Unario ProdutoResto
+90 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | num_real ; if ( id >= num_real && id != num_int ) { id = id ... (48 tokens restantes) | p60: Unario -> Primario
+91 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | num_real ; if ( id >= num_real && id != num_int ) { id = id ... (48 tokens restantes) | p63: Primario -> num_real
+92 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto num_real | num_real ; if ( id >= num_real && id != num_int ) { id = id ... (48 tokens restantes) | MATCH num_real ('5.0')
+93 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | p56: ProdutoResto -> ε
+94 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | p51: SomaResto -> ε
+95 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | p47: RelacaoResto -> ε
+96 | $ } Lista ; OuResto EResto IgualdadeResto | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | p41: IgualdadeResto -> ε
+97 | $ } Lista ; OuResto EResto | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | p37: EResto -> ε
+98 | $ } Lista ; OuResto | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | p34: OuResto -> ε
+99 | $ } Lista ; | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | MATCH ; (';')
+100 | $ } Lista | if ( id >= num_real && id != num_int ) { id = id - num_real ... (46 tokens restantes) | p30: Lista -> Comando Lista
+101 | $ } Lista Comando | if ( id >= num_real && id != num_int ) { id = id - num_real ... (46 tokens restantes) | p5: Comando -> Condicional
+102 | $ } Lista Condicional | if ( id >= num_real && id != num_int ) { id = id - num_real ... (46 tokens restantes) | p16: Condicional -> if ( Expr ) Bloco Senao
+103 | $ } Lista Senao Bloco ) Expr ( if | if ( id >= num_real && id != num_int ) { id = id - num_real ... (46 tokens restantes) | MATCH if ('if')
+104 | $ } Lista Senao Bloco ) Expr ( | ( id >= num_real && id != num_int ) { id = id - num_real ; ... (45 tokens restantes) | MATCH ( ('(')
+105 | $ } Lista Senao Bloco ) Expr | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | p29: Expr -> Ou
+106 | $ } Lista Senao Bloco ) Ou | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | p32: Ou -> E OuResto
+107 | $ } Lista Senao Bloco ) OuResto E | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | p35: E -> Igualdade EResto
+108 | $ } Lista Senao Bloco ) OuResto EResto Igualdade | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | p38: Igualdade -> Relacao IgualdadeResto
+109 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto Relacao | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | p42: Relacao -> Soma RelacaoResto
+110 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto Soma | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | p48: Soma -> Produto SomaResto
+111 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | p52: Produto -> Unario ProdutoResto
+112 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | p60: Unario -> Primario
+113 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | p61: Primario -> id
+114 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto id | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | MATCH id ('total')
+115 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | >= num_real && id != num_int ) { id = id - num_real ; } else ... (43 tokens restantes) | p56: ProdutoResto -> ε
+116 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto | >= num_real && id != num_int ) { id = id - num_real ; } else ... (43 tokens restantes) | p51: SomaResto -> ε
+117 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto | >= num_real && id != num_int ) { id = id - num_real ; } else ... (43 tokens restantes) | p46: RelacaoResto -> >= Soma RelacaoResto
+118 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto Soma >= | >= num_real && id != num_int ) { id = id - num_real ; } else ... (43 tokens restantes) | MATCH >= ('>=')
+119 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto Soma | num_real && id != num_int ) { id = id - num_real ; } else { ... (42 tokens restantes) | p48: Soma -> Produto SomaResto
+120 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | num_real && id != num_int ) { id = id - num_real ; } else { ... (42 tokens restantes) | p52: Produto -> Unario ProdutoResto
+121 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | num_real && id != num_int ) { id = id - num_real ; } else { ... (42 tokens restantes) | p60: Unario -> Primario
+122 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | num_real && id != num_int ) { id = id - num_real ; } else { ... (42 tokens restantes) | p63: Primario -> num_real
+123 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto num_real | num_real && id != num_int ) { id = id - num_real ; } else { ... (42 tokens restantes) | MATCH num_real ('40.0')
+124 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | p56: ProdutoResto -> ε
+125 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | p51: SomaResto -> ε
+126 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | p47: RelacaoResto -> ε
+127 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | p41: IgualdadeResto -> ε
+128 | $ } Lista Senao Bloco ) OuResto EResto | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | p36: EResto -> && Igualdade EResto
+129 | $ } Lista Senao Bloco ) OuResto EResto Igualdade && | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | MATCH && ('&&')
+130 | $ } Lista Senao Bloco ) OuResto EResto Igualdade | id != num_int ) { id = id - num_real ; } else { id = ... (40 tokens restantes) | p38: Igualdade -> Relacao IgualdadeResto
+131 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto Relacao | id != num_int ) { id = id - num_real ; } else { id = ... (40 tokens restantes) | p42: Relacao -> Soma RelacaoResto
+132 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto Soma | id != num_int ) { id = id - num_real ; } else { id = ... (40 tokens restantes) | p48: Soma -> Produto SomaResto
+133 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | id != num_int ) { id = id - num_real ; } else { id = ... (40 tokens restantes) | p52: Produto -> Unario ProdutoResto
+134 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | id != num_int ) { id = id - num_real ; } else { id = ... (40 tokens restantes) | p60: Unario -> Primario
+135 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | id != num_int ) { id = id - num_real ; } else { id = ... (40 tokens restantes) | p61: Primario -> id
+136 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto id | id != num_int ) { id = id - num_real ; } else { id = ... (40 tokens restantes) | MATCH id ('quantidade')
+137 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | p56: ProdutoResto -> ε
+138 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | p51: SomaResto -> ε
+139 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | p47: RelacaoResto -> ε
+140 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | p40: IgualdadeResto -> != Relacao IgualdadeResto
+141 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto Relacao != | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | MATCH != ('!=')
+142 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto Relacao | num_int ) { id = id - num_real ; } else { id = id + ... (38 tokens restantes) | p42: Relacao -> Soma RelacaoResto
+143 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto Soma | num_int ) { id = id - num_real ; } else { id = id + ... (38 tokens restantes) | p48: Soma -> Produto SomaResto
+144 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | num_int ) { id = id - num_real ; } else { id = id + ... (38 tokens restantes) | p52: Produto -> Unario ProdutoResto
+145 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | num_int ) { id = id - num_real ; } else { id = id + ... (38 tokens restantes) | p60: Unario -> Primario
+146 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | num_int ) { id = id - num_real ; } else { id = id + ... (38 tokens restantes) | p62: Primario -> num_int
+147 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto num_int | num_int ) { id = id - num_real ; } else { id = id + ... (38 tokens restantes) | MATCH num_int ('0')
+148 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | p56: ProdutoResto -> ε
+149 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | p51: SomaResto -> ε
+150 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto RelacaoResto | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | p47: RelacaoResto -> ε
+151 | $ } Lista Senao Bloco ) OuResto EResto IgualdadeResto | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | p41: IgualdadeResto -> ε
+152 | $ } Lista Senao Bloco ) OuResto EResto | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | p37: EResto -> ε
+153 | $ } Lista Senao Bloco ) OuResto | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | p34: OuResto -> ε
+154 | $ } Lista Senao Bloco ) | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | MATCH ) (')')
+155 | $ } Lista Senao Bloco | { id = id - num_real ; } else { id = id + num_real ; ... (36 tokens restantes) | p2: Bloco -> { Lista }
+156 | $ } Lista Senao } Lista { | { id = id - num_real ; } else { id = id + num_real ; ... (36 tokens restantes) | MATCH { ('{')
+157 | $ } Lista Senao } Lista | id = id - num_real ; } else { id = id + num_real ; } ... (35 tokens restantes) | p30: Lista -> Comando Lista
+158 | $ } Lista Senao } Lista Comando | id = id - num_real ; } else { id = id + num_real ; } ... (35 tokens restantes) | p4: Comando -> Atribuicao ;
+159 | $ } Lista Senao } Lista ; Atribuicao | id = id - num_real ; } else { id = id + num_real ; } ... (35 tokens restantes) | p15: Atribuicao -> id = Expr
+160 | $ } Lista Senao } Lista ; Expr = id | id = id - num_real ; } else { id = id + num_real ; } ... (35 tokens restantes) | MATCH id ('total')
+161 | $ } Lista Senao } Lista ; Expr = | = id - num_real ; } else { id = id + num_real ; } while ... (34 tokens restantes) | MATCH = ('=')
+162 | $ } Lista Senao } Lista ; Expr | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | p29: Expr -> Ou
+163 | $ } Lista Senao } Lista ; Ou | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | p32: Ou -> E OuResto
+164 | $ } Lista Senao } Lista ; OuResto E | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | p35: E -> Igualdade EResto
+165 | $ } Lista Senao } Lista ; OuResto EResto Igualdade | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | p38: Igualdade -> Relacao IgualdadeResto
+166 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto Relacao | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | p42: Relacao -> Soma RelacaoResto
+167 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto Soma | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | p48: Soma -> Produto SomaResto
+168 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | p52: Produto -> Unario ProdutoResto
+169 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | p60: Unario -> Primario
+170 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | p61: Primario -> id
+171 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto id | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | MATCH id ('total')
+172 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | - num_real ; } else { id = id + num_real ; } while ( id ... (32 tokens restantes) | p56: ProdutoResto -> ε
+173 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | - num_real ; } else { id = id + num_real ; } while ( id ... (32 tokens restantes) | p50: SomaResto -> - Produto SomaResto
+174 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto - | - num_real ; } else { id = id + num_real ; } while ( id ... (32 tokens restantes) | MATCH - ('-')
+175 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | num_real ; } else { id = id + num_real ; } while ( id > ... (31 tokens restantes) | p52: Produto -> Unario ProdutoResto
+176 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | num_real ; } else { id = id + num_real ; } while ( id > ... (31 tokens restantes) | p60: Unario -> Primario
+177 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | num_real ; } else { id = id + num_real ; } while ( id > ... (31 tokens restantes) | p63: Primario -> num_real
+178 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto num_real | num_real ; } else { id = id + num_real ; } while ( id > ... (31 tokens restantes) | MATCH num_real ('2.0')
+179 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | p56: ProdutoResto -> ε
+180 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | p51: SomaResto -> ε
+181 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto RelacaoResto | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | p47: RelacaoResto -> ε
+182 | $ } Lista Senao } Lista ; OuResto EResto IgualdadeResto | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | p41: IgualdadeResto -> ε
+183 | $ } Lista Senao } Lista ; OuResto EResto | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | p37: EResto -> ε
+184 | $ } Lista Senao } Lista ; OuResto | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | p34: OuResto -> ε
+185 | $ } Lista Senao } Lista ; | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | MATCH ; (';')
+186 | $ } Lista Senao } Lista | } else { id = id + num_real ; } while ( id > num_int ) ... (29 tokens restantes) | p31: Lista -> ε
+187 | $ } Lista Senao } | } else { id = id + num_real ; } while ( id > num_int ) ... (29 tokens restantes) | MATCH } ('}')
+188 | $ } Lista Senao | else { id = id + num_real ; } while ( id > num_int ) { ... (28 tokens restantes) | p17: Senao -> else Bloco
+189 | $ } Lista Bloco else | else { id = id + num_real ; } while ( id > num_int ) { ... (28 tokens restantes) | MATCH else ('else')
+190 | $ } Lista Bloco | { id = id + num_real ; } while ( id > num_int ) { id ... (27 tokens restantes) | p2: Bloco -> { Lista }
+191 | $ } Lista } Lista { | { id = id + num_real ; } while ( id > num_int ) { id ... (27 tokens restantes) | MATCH { ('{')
+192 | $ } Lista } Lista | id = id + num_real ; } while ( id > num_int ) { id = ... (26 tokens restantes) | p30: Lista -> Comando Lista
+193 | $ } Lista } Lista Comando | id = id + num_real ; } while ( id > num_int ) { id = ... (26 tokens restantes) | p4: Comando -> Atribuicao ;
+194 | $ } Lista } Lista ; Atribuicao | id = id + num_real ; } while ( id > num_int ) { id = ... (26 tokens restantes) | p15: Atribuicao -> id = Expr
+195 | $ } Lista } Lista ; Expr = id | id = id + num_real ; } while ( id > num_int ) { id = ... (26 tokens restantes) | MATCH id ('total')
+196 | $ } Lista } Lista ; Expr = | = id + num_real ; } while ( id > num_int ) { id = id ... (25 tokens restantes) | MATCH = ('=')
+197 | $ } Lista } Lista ; Expr | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | p29: Expr -> Ou
+198 | $ } Lista } Lista ; Ou | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | p32: Ou -> E OuResto
+199 | $ } Lista } Lista ; OuResto E | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | p35: E -> Igualdade EResto
+200 | $ } Lista } Lista ; OuResto EResto Igualdade | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | p38: Igualdade -> Relacao IgualdadeResto
+201 | $ } Lista } Lista ; OuResto EResto IgualdadeResto Relacao | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | p42: Relacao -> Soma RelacaoResto
+202 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto Soma | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | p48: Soma -> Produto SomaResto
+203 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | p52: Produto -> Unario ProdutoResto
+204 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | p60: Unario -> Primario
+205 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | p61: Primario -> id
+206 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto id | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | MATCH id ('total')
+207 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | + num_real ; } while ( id > num_int ) { id = id - num_int ... (23 tokens restantes) | p56: ProdutoResto -> ε
+208 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | + num_real ; } while ( id > num_int ) { id = id - num_int ... (23 tokens restantes) | p49: SomaResto -> + Produto SomaResto
+209 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto + | + num_real ; } while ( id > num_int ) { id = id - num_int ... (23 tokens restantes) | MATCH + ('+')
+210 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | num_real ; } while ( id > num_int ) { id = id - num_int ; ... (22 tokens restantes) | p52: Produto -> Unario ProdutoResto
+211 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | num_real ; } while ( id > num_int ) { id = id - num_int ; ... (22 tokens restantes) | p60: Unario -> Primario
+212 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | num_real ; } while ( id > num_int ) { id = id - num_int ; ... (22 tokens restantes) | p63: Primario -> num_real
+213 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto num_real | num_real ; } while ( id > num_int ) { id = id - num_int ; ... (22 tokens restantes) | MATCH num_real ('2.0')
+214 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | p56: ProdutoResto -> ε
+215 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | p51: SomaResto -> ε
+216 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | p47: RelacaoResto -> ε
+217 | $ } Lista } Lista ; OuResto EResto IgualdadeResto | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | p41: IgualdadeResto -> ε
+218 | $ } Lista } Lista ; OuResto EResto | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | p37: EResto -> ε
+219 | $ } Lista } Lista ; OuResto | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | p34: OuResto -> ε
+220 | $ } Lista } Lista ; | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | MATCH ; (';')
+221 | $ } Lista } Lista | } while ( id > num_int ) { id = id - num_int ; } return ... (20 tokens restantes) | p31: Lista -> ε
+222 | $ } Lista } | } while ( id > num_int ) { id = id - num_int ; } return ... (20 tokens restantes) | MATCH } ('}')
+223 | $ } Lista | while ( id > num_int ) { id = id - num_int ; } return num_int ... (19 tokens restantes) | p30: Lista -> Comando Lista
+224 | $ } Lista Comando | while ( id > num_int ) { id = id - num_int ; } return num_int ... (19 tokens restantes) | p6: Comando -> Repeticao
+225 | $ } Lista Repeticao | while ( id > num_int ) { id = id - num_int ; } return num_int ... (19 tokens restantes) | p19: Repeticao -> while ( Expr ) Bloco
+226 | $ } Lista Bloco ) Expr ( while | while ( id > num_int ) { id = id - num_int ; } return num_int ... (19 tokens restantes) | MATCH while ('while')
+227 | $ } Lista Bloco ) Expr ( | ( id > num_int ) { id = id - num_int ; } return num_int ; ... (18 tokens restantes) | MATCH ( ('(')
+228 | $ } Lista Bloco ) Expr | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | p29: Expr -> Ou
+229 | $ } Lista Bloco ) Ou | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | p32: Ou -> E OuResto
+230 | $ } Lista Bloco ) OuResto E | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | p35: E -> Igualdade EResto
+231 | $ } Lista Bloco ) OuResto EResto Igualdade | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | p38: Igualdade -> Relacao IgualdadeResto
+232 | $ } Lista Bloco ) OuResto EResto IgualdadeResto Relacao | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | p42: Relacao -> Soma RelacaoResto
+233 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto Soma | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | p48: Soma -> Produto SomaResto
+234 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | p52: Produto -> Unario ProdutoResto
+235 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | p60: Unario -> Primario
+236 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | p61: Primario -> id
+237 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto id | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | MATCH id ('quantidade')
+238 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | > num_int ) { id = id - num_int ; } return num_int ; } $ | p56: ProdutoResto -> ε
+239 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto | > num_int ) { id = id - num_int ; } return num_int ; } $ | p51: SomaResto -> ε
+240 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto | > num_int ) { id = id - num_int ; } return num_int ; } $ | p45: RelacaoResto -> > Soma RelacaoResto
+241 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto Soma > | > num_int ) { id = id - num_int ; } return num_int ; } $ | MATCH > ('>')
+242 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto Soma | num_int ) { id = id - num_int ; } return num_int ; } $ | p48: Soma -> Produto SomaResto
+243 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | num_int ) { id = id - num_int ; } return num_int ; } $ | p52: Produto -> Unario ProdutoResto
+244 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | num_int ) { id = id - num_int ; } return num_int ; } $ | p60: Unario -> Primario
+245 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | num_int ) { id = id - num_int ; } return num_int ; } $ | p62: Primario -> num_int
+246 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto num_int | num_int ) { id = id - num_int ; } return num_int ; } $ | MATCH num_int ('0')
+247 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | ) { id = id - num_int ; } return num_int ; } $ | p56: ProdutoResto -> ε
+248 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto SomaResto | ) { id = id - num_int ; } return num_int ; } $ | p51: SomaResto -> ε
+249 | $ } Lista Bloco ) OuResto EResto IgualdadeResto RelacaoResto | ) { id = id - num_int ; } return num_int ; } $ | p47: RelacaoResto -> ε
+250 | $ } Lista Bloco ) OuResto EResto IgualdadeResto | ) { id = id - num_int ; } return num_int ; } $ | p41: IgualdadeResto -> ε
+251 | $ } Lista Bloco ) OuResto EResto | ) { id = id - num_int ; } return num_int ; } $ | p37: EResto -> ε
+252 | $ } Lista Bloco ) OuResto | ) { id = id - num_int ; } return num_int ; } $ | p34: OuResto -> ε
+253 | $ } Lista Bloco ) | ) { id = id - num_int ; } return num_int ; } $ | MATCH ) (')')
+254 | $ } Lista Bloco | { id = id - num_int ; } return num_int ; } $ | p2: Bloco -> { Lista }
+255 | $ } Lista } Lista { | { id = id - num_int ; } return num_int ; } $ | MATCH { ('{')
+256 | $ } Lista } Lista | id = id - num_int ; } return num_int ; } $ | p30: Lista -> Comando Lista
+257 | $ } Lista } Lista Comando | id = id - num_int ; } return num_int ; } $ | p4: Comando -> Atribuicao ;
+258 | $ } Lista } Lista ; Atribuicao | id = id - num_int ; } return num_int ; } $ | p15: Atribuicao -> id = Expr
+259 | $ } Lista } Lista ; Expr = id | id = id - num_int ; } return num_int ; } $ | MATCH id ('quantidade')
+260 | $ } Lista } Lista ; Expr = | = id - num_int ; } return num_int ; } $ | MATCH = ('=')
+261 | $ } Lista } Lista ; Expr | id - num_int ; } return num_int ; } $ | p29: Expr -> Ou
+262 | $ } Lista } Lista ; Ou | id - num_int ; } return num_int ; } $ | p32: Ou -> E OuResto
+263 | $ } Lista } Lista ; OuResto E | id - num_int ; } return num_int ; } $ | p35: E -> Igualdade EResto
+264 | $ } Lista } Lista ; OuResto EResto Igualdade | id - num_int ; } return num_int ; } $ | p38: Igualdade -> Relacao IgualdadeResto
+265 | $ } Lista } Lista ; OuResto EResto IgualdadeResto Relacao | id - num_int ; } return num_int ; } $ | p42: Relacao -> Soma RelacaoResto
+266 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto Soma | id - num_int ; } return num_int ; } $ | p48: Soma -> Produto SomaResto
+267 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | id - num_int ; } return num_int ; } $ | p52: Produto -> Unario ProdutoResto
+268 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | id - num_int ; } return num_int ; } $ | p60: Unario -> Primario
+269 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | id - num_int ; } return num_int ; } $ | p61: Primario -> id
+270 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto id | id - num_int ; } return num_int ; } $ | MATCH id ('quantidade')
+271 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | - num_int ; } return num_int ; } $ | p56: ProdutoResto -> ε
+272 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | - num_int ; } return num_int ; } $ | p50: SomaResto -> - Produto SomaResto
+273 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto - | - num_int ; } return num_int ; } $ | MATCH - ('-')
+274 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | num_int ; } return num_int ; } $ | p52: Produto -> Unario ProdutoResto
+275 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | num_int ; } return num_int ; } $ | p60: Unario -> Primario
+276 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | num_int ; } return num_int ; } $ | p62: Primario -> num_int
+277 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto num_int | num_int ; } return num_int ; } $ | MATCH num_int ('1')
+278 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | ; } return num_int ; } $ | p56: ProdutoResto -> ε
+279 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | ; } return num_int ; } $ | p51: SomaResto -> ε
+280 | $ } Lista } Lista ; OuResto EResto IgualdadeResto RelacaoResto | ; } return num_int ; } $ | p47: RelacaoResto -> ε
+281 | $ } Lista } Lista ; OuResto EResto IgualdadeResto | ; } return num_int ; } $ | p41: IgualdadeResto -> ε
+282 | $ } Lista } Lista ; OuResto EResto | ; } return num_int ; } $ | p37: EResto -> ε
+283 | $ } Lista } Lista ; OuResto | ; } return num_int ; } $ | p34: OuResto -> ε
+284 | $ } Lista } Lista ; | ; } return num_int ; } $ | MATCH ; (';')
+285 | $ } Lista } Lista | } return num_int ; } $ | p31: Lista -> ε
+286 | $ } Lista } | } return num_int ; } $ | MATCH } ('}')
+287 | $ } Lista | return num_int ; } $ | p30: Lista -> Comando Lista
+288 | $ } Lista Comando | return num_int ; } $ | p7: Comando -> return Expr ;
+289 | $ } Lista ; Expr return | return num_int ; } $ | MATCH return ('return')
+290 | $ } Lista ; Expr | num_int ; } $ | p29: Expr -> Ou
+291 | $ } Lista ; Ou | num_int ; } $ | p32: Ou -> E OuResto
+292 | $ } Lista ; OuResto E | num_int ; } $ | p35: E -> Igualdade EResto
+293 | $ } Lista ; OuResto EResto Igualdade | num_int ; } $ | p38: Igualdade -> Relacao IgualdadeResto
+294 | $ } Lista ; OuResto EResto IgualdadeResto Relacao | num_int ; } $ | p42: Relacao -> Soma RelacaoResto
+295 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto Soma | num_int ; } $ | p48: Soma -> Produto SomaResto
+296 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto Produto | num_int ; } $ | p52: Produto -> Unario ProdutoResto
+297 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Unario | num_int ; } $ | p60: Unario -> Primario
+298 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto Primario | num_int ; } $ | p62: Primario -> num_int
+299 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto num_int | num_int ; } $ | MATCH num_int ('0')
+300 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto ProdutoResto | ; } $ | p56: ProdutoResto -> ε
+301 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto SomaResto | ; } $ | p51: SomaResto -> ε
+302 | $ } Lista ; OuResto EResto IgualdadeResto RelacaoResto | ; } $ | p47: RelacaoResto -> ε
+303 | $ } Lista ; OuResto EResto IgualdadeResto | ; } $ | p41: IgualdadeResto -> ε
+304 | $ } Lista ; OuResto EResto | ; } $ | p37: EResto -> ε
+305 | $ } Lista ; OuResto | ; } $ | p34: OuResto -> ε
+306 | $ } Lista ; | ; } $ | MATCH ; (';')
+307 | $ } Lista | } $ | p31: Lista -> ε
+308 | $ } | } $ | MATCH } ('}')
+309 | $ | $ | ACEITAR
+
+Programa aceito pelo LL(1).

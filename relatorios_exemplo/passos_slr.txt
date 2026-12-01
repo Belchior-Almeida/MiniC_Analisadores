@@ -1,0 +1,243 @@
+PASSO | PILHA (topo à direita) | ENTRADA | AÇÃO
+1 | 0 | int main ( ) { int id = num_int ; float id = num_real ; double ... (72 tokens restantes) | SHIFT s2: 'int'
+2 | 0 int 2 | main ( ) { int id = num_int ; float id = num_real ; double id ... (71 tokens restantes) | SHIFT s3: 'main'
+3 | 0 int 2 main 3 | ( ) { int id = num_int ; float id = num_real ; double id ; ... (70 tokens restantes) | SHIFT s4: '('
+4 | 0 int 2 main 3 ( 4 | ) { int id = num_int ; float id = num_real ; double id ; id ... (69 tokens restantes) | SHIFT s5: ')'
+5 | 0 int 2 main 3 ( 4 ) 5 | { int id = num_int ; float id = num_real ; double id ; id = ... (68 tokens restantes) | SHIFT s7: '{'
+6 | 0 int 2 main 3 ( 4 ) 5 { 7 | int id = num_int ; float id = num_real ; double id ; id = id ... (67 tokens restantes) | REDUCE r31: Lista -> ε
+7 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 | int id = num_int ; float id = num_real ; double id ; id = id ... (67 tokens restantes) | SHIFT s22: 'int'
+8 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 int 22 | id = num_int ; float id = num_real ; double id ; id = id * ... (66 tokens restantes) | REDUCE r10: Tipo -> int
+9 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 | id = num_int ; float id = num_real ; double id ; id = id * ... (66 tokens restantes) | SHIFT s28: 'quantidade'
+10 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 | = num_int ; float id = num_real ; double id ; id = id * id ... (65 tokens restantes) | SHIFT s50: '='
+11 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 | num_int ; float id = num_real ; double id ; id = id * id + ... (64 tokens restantes) | SHIFT s47: '3'
+12 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 num_int 47 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r56: Primario -> num_int
+13 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Primario 41 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r54: Unario -> Primario
+14 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Unario 45 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r50: Produto -> Unario
+15 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Produto 42 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r46: Soma -> Produto
+16 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Soma 44 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r43: Relacao -> Soma
+17 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Relacao 43 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r38: Igualdade -> Relacao
+18 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Igualdade 39 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r35: E -> Igualdade
+19 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 E 37 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r33: Ou -> E
+20 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Ou 40 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r29: Expr -> Ou
+21 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Expr 77 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r13: Inicializacao -> = Expr
+22 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 Inicializacao 51 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | REDUCE r9: Declaracao -> Tipo id Inicializacao
+23 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Declaracao 13 | ; float id = num_real ; double id ; id = id * id + num_real ... (63 tokens restantes) | SHIFT s27: ';'
+24 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Declaracao 13 ; 27 | float id = num_real ; double id ; id = id * id + num_real ; ... (62 tokens restantes) | REDUCE r3: Comando -> Declaracao ;
+25 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Comando 11 | float id = num_real ; double id ; id = id * id + num_real ; ... (62 tokens restantes) | REDUCE r30: Lista -> Lista Comando
+26 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 | float id = num_real ; double id ; id = id * id + num_real ; ... (62 tokens restantes) | SHIFT s18: 'float'
+27 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 float 18 | id = num_real ; double id ; id = id * id + num_real ; if ... (61 tokens restantes) | REDUCE r11: Tipo -> float
+28 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 | id = num_real ; double id ; id = id * id + num_real ; if ... (61 tokens restantes) | SHIFT s28: 'preco'
+29 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 | = num_real ; double id ; id = id * id + num_real ; if ( ... (60 tokens restantes) | SHIFT s50: '='
+30 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 | num_real ; double id ; id = id * id + num_real ; if ( id ... (59 tokens restantes) | SHIFT s48: '12.5f'
+31 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 num_real 48 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r57: Primario -> num_real
+32 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Primario 41 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r54: Unario -> Primario
+33 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Unario 45 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r50: Produto -> Unario
+34 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Produto 42 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r46: Soma -> Produto
+35 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Soma 44 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r43: Relacao -> Soma
+36 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Relacao 43 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r38: Igualdade -> Relacao
+37 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Igualdade 39 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r35: E -> Igualdade
+38 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 E 37 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r33: Ou -> E
+39 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Ou 40 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r29: Expr -> Ou
+40 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 = 50 Expr 77 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r13: Inicializacao -> = Expr
+41 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 Inicializacao 51 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | REDUCE r9: Declaracao -> Tipo id Inicializacao
+42 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Declaracao 13 | ; double id ; id = id * id + num_real ; if ( id >= ... (58 tokens restantes) | SHIFT s27: ';'
+43 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Declaracao 13 ; 27 | double id ; id = id * id + num_real ; if ( id >= num_real ... (57 tokens restantes) | REDUCE r3: Comando -> Declaracao ;
+44 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Comando 11 | double id ; id = id * id + num_real ; if ( id >= num_real ... (57 tokens restantes) | REDUCE r30: Lista -> Lista Comando
+45 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 | double id ; id = id * id + num_real ; if ( id >= num_real ... (57 tokens restantes) | SHIFT s17: 'double'
+46 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 double 17 | id ; id = id * id + num_real ; if ( id >= num_real && ... (56 tokens restantes) | REDUCE r12: Tipo -> double
+47 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 | id ; id = id * id + num_real ; if ( id >= num_real && ... (56 tokens restantes) | SHIFT s28: 'total'
+48 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 | ; id = id * id + num_real ; if ( id >= num_real && id ... (55 tokens restantes) | REDUCE r14: Inicializacao -> ε
+49 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Tipo 15 id 28 Inicializacao 51 | ; id = id * id + num_real ; if ( id >= num_real && id ... (55 tokens restantes) | REDUCE r9: Declaracao -> Tipo id Inicializacao
+50 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Declaracao 13 | ; id = id * id + num_real ; if ( id >= num_real && id ... (55 tokens restantes) | SHIFT s27: ';'
+51 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Declaracao 13 ; 27 | id = id * id + num_real ; if ( id >= num_real && id != ... (54 tokens restantes) | REDUCE r3: Comando -> Declaracao ;
+52 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Comando 11 | id = id * id + num_real ; if ( id >= num_real && id != ... (54 tokens restantes) | REDUCE r30: Lista -> Lista Comando
+53 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 | id = id * id + num_real ; if ( id >= num_real && id != ... (54 tokens restantes) | SHIFT s20: 'total'
+54 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 | = id * id + num_real ; if ( id >= num_real && id != num_int ... (53 tokens restantes) | SHIFT s31: '='
+55 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 | id * id + num_real ; if ( id >= num_real && id != num_int ) ... (52 tokens restantes) | SHIFT s46: 'quantidade'
+56 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 id 46 | * id + num_real ; if ( id >= num_real && id != num_int ) { ... (51 tokens restantes) | REDUCE r55: Primario -> id
+57 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Primario 41 | * id + num_real ; if ( id >= num_real && id != num_int ) { ... (51 tokens restantes) | REDUCE r54: Unario -> Primario
+58 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Unario 45 | * id + num_real ; if ( id >= num_real && id != num_int ) { ... (51 tokens restantes) | REDUCE r50: Produto -> Unario
+59 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Produto 42 | * id + num_real ; if ( id >= num_real && id != num_int ) { ... (51 tokens restantes) | SHIFT s68: '*'
+60 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Produto 42 * 68 | id + num_real ; if ( id >= num_real && id != num_int ) { id ... (50 tokens restantes) | SHIFT s46: 'preco'
+61 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Produto 42 * 68 id 46 | + num_real ; if ( id >= num_real && id != num_int ) { id = ... (49 tokens restantes) | REDUCE r55: Primario -> id
+62 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Produto 42 * 68 Primario 41 | + num_real ; if ( id >= num_real && id != num_int ) { id = ... (49 tokens restantes) | REDUCE r54: Unario -> Primario
+63 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Produto 42 * 68 Unario 87 | + num_real ; if ( id >= num_real && id != num_int ) { id = ... (49 tokens restantes) | REDUCE r47: Produto -> Produto * Unario
+64 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Produto 42 | + num_real ; if ( id >= num_real && id != num_int ) { id = ... (49 tokens restantes) | REDUCE r46: Soma -> Produto
+65 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Soma 44 | + num_real ; if ( id >= num_real && id != num_int ) { id = ... (49 tokens restantes) | SHIFT s74: '+'
+66 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Soma 44 + 74 | num_real ; if ( id >= num_real && id != num_int ) { id = id ... (48 tokens restantes) | SHIFT s48: '5.0'
+67 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Soma 44 + 74 num_real 48 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | REDUCE r57: Primario -> num_real
+68 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Soma 44 + 74 Primario 41 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | REDUCE r54: Unario -> Primario
+69 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Soma 44 + 74 Unario 45 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | REDUCE r50: Produto -> Unario
+70 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Soma 44 + 74 Produto 93 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | REDUCE r44: Soma -> Soma + Produto
+71 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Soma 44 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | REDUCE r43: Relacao -> Soma
+72 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Relacao 43 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | REDUCE r38: Igualdade -> Relacao
+73 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Igualdade 39 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | REDUCE r35: E -> Igualdade
+74 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 E 37 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | REDUCE r33: Ou -> E
+75 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Ou 40 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | REDUCE r29: Expr -> Ou
+76 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 id 20 = 31 Expr 56 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | REDUCE r15: Atribuicao -> id = Expr
+77 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Atribuicao 9 | ; if ( id >= num_real && id != num_int ) { id = id - ... (47 tokens restantes) | SHIFT s26: ';'
+78 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Atribuicao 9 ; 26 | if ( id >= num_real && id != num_int ) { id = id - num_real ... (46 tokens restantes) | REDUCE r4: Comando -> Atribuicao ;
+79 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Comando 11 | if ( id >= num_real && id != num_int ) { id = id - num_real ... (46 tokens restantes) | REDUCE r30: Lista -> Lista Comando
+80 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 | if ( id >= num_real && id != num_int ) { id = id - num_real ... (46 tokens restantes) | SHIFT s21: 'if'
+81 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 | ( id >= num_real && id != num_int ) { id = id - num_real ; ... (45 tokens restantes) | SHIFT s32: '('
+82 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 | id >= num_real && id != num_int ) { id = id - num_real ; } ... (44 tokens restantes) | SHIFT s46: 'total'
+83 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 id 46 | >= num_real && id != num_int ) { id = id - num_real ; } else ... (43 tokens restantes) | REDUCE r55: Primario -> id
+84 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Primario 41 | >= num_real && id != num_int ) { id = id - num_real ; } else ... (43 tokens restantes) | REDUCE r54: Unario -> Primario
+85 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Unario 45 | >= num_real && id != num_int ) { id = id - num_real ; } else ... (43 tokens restantes) | REDUCE r50: Produto -> Unario
+86 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Produto 42 | >= num_real && id != num_int ) { id = id - num_real ; } else ... (43 tokens restantes) | REDUCE r46: Soma -> Produto
+87 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Soma 44 | >= num_real && id != num_int ) { id = id - num_real ; } else ... (43 tokens restantes) | REDUCE r43: Relacao -> Soma
+88 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Relacao 43 | >= num_real && id != num_int ) { id = id - num_real ; } else ... (43 tokens restantes) | SHIFT s73: '>='
+89 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Relacao 43 >= 73 | num_real && id != num_int ) { id = id - num_real ; } else { ... (42 tokens restantes) | SHIFT s48: '40.0'
+90 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Relacao 43 >= 73 num_real 48 | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | REDUCE r57: Primario -> num_real
+91 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Relacao 43 >= 73 Primario 41 | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | REDUCE r54: Unario -> Primario
+92 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Relacao 43 >= 73 Unario 45 | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | REDUCE r50: Produto -> Unario
+93 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Relacao 43 >= 73 Produto 42 | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | REDUCE r46: Soma -> Produto
+94 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Relacao 43 >= 73 Soma 92 | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | REDUCE r42: Relacao -> Relacao >= Soma
+95 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Relacao 43 | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | REDUCE r38: Igualdade -> Relacao
+96 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Igualdade 39 | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | REDUCE r35: E -> Igualdade
+97 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 | && id != num_int ) { id = id - num_real ; } else { id ... (41 tokens restantes) | SHIFT s62: '&&'
+98 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 | id != num_int ) { id = id - num_real ; } else { id = ... (40 tokens restantes) | SHIFT s46: 'quantidade'
+99 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 id 46 | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | REDUCE r55: Primario -> id
+100 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Primario 41 | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | REDUCE r54: Unario -> Primario
+101 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Unario 45 | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | REDUCE r50: Produto -> Unario
+102 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Produto 42 | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | REDUCE r46: Soma -> Produto
+103 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Soma 44 | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | REDUCE r43: Relacao -> Soma
+104 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Relacao 43 | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | REDUCE r38: Igualdade -> Relacao
+105 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Igualdade 82 | != num_int ) { id = id - num_real ; } else { id = id ... (39 tokens restantes) | SHIFT s64: '!='
+106 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Igualdade 82 != 64 | num_int ) { id = id - num_real ; } else { id = id + ... (38 tokens restantes) | SHIFT s47: '0'
+107 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Igualdade 82 != 64 num_int 47 | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | REDUCE r56: Primario -> num_int
+108 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Igualdade 82 != 64 Primario 41 | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | REDUCE r54: Unario -> Primario
+109 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Igualdade 82 != 64 Unario 45 | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | REDUCE r50: Produto -> Unario
+110 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Igualdade 82 != 64 Produto 42 | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | REDUCE r46: Soma -> Produto
+111 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Igualdade 82 != 64 Soma 44 | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | REDUCE r43: Relacao -> Soma
+112 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Igualdade 82 != 64 Relacao 83 | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | REDUCE r37: Igualdade -> Igualdade != Relacao
+113 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 && 62 Igualdade 82 | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | REDUCE r34: E -> E && Igualdade
+114 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 E 37 | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | REDUCE r33: Ou -> E
+115 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Ou 40 | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | REDUCE r29: Expr -> Ou
+116 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 | ) { id = id - num_real ; } else { id = id + num_real ... (37 tokens restantes) | SHIFT s80: ')'
+117 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 | { id = id - num_real ; } else { id = id + num_real ; ... (36 tokens restantes) | SHIFT s7: '{'
+118 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 | id = id - num_real ; } else { id = id + num_real ; } ... (35 tokens restantes) | REDUCE r31: Lista -> ε
+119 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 | id = id - num_real ; } else { id = id + num_real ; } ... (35 tokens restantes) | SHIFT s20: 'total'
+120 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 | = id - num_real ; } else { id = id + num_real ; } while ... (34 tokens restantes) | SHIFT s31: '='
+121 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 | id - num_real ; } else { id = id + num_real ; } while ( ... (33 tokens restantes) | SHIFT s46: 'total'
+122 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 id 46 | - num_real ; } else { id = id + num_real ; } while ( id ... (32 tokens restantes) | REDUCE r55: Primario -> id
+123 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Primario 41 | - num_real ; } else { id = id + num_real ; } while ( id ... (32 tokens restantes) | REDUCE r54: Unario -> Primario
+124 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Unario 45 | - num_real ; } else { id = id + num_real ; } while ( id ... (32 tokens restantes) | REDUCE r50: Produto -> Unario
+125 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Produto 42 | - num_real ; } else { id = id + num_real ; } while ( id ... (32 tokens restantes) | REDUCE r46: Soma -> Produto
+126 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Soma 44 | - num_real ; } else { id = id + num_real ; } while ( id ... (32 tokens restantes) | SHIFT s75: '-'
+127 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Soma 44 - 75 | num_real ; } else { id = id + num_real ; } while ( id > ... (31 tokens restantes) | SHIFT s48: '2.0'
+128 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Soma 44 - 75 num_real 48 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | REDUCE r57: Primario -> num_real
+129 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Soma 44 - 75 Primario 41 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | REDUCE r54: Unario -> Primario
+130 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Soma 44 - 75 Unario 45 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | REDUCE r50: Produto -> Unario
+131 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Soma 44 - 75 Produto 94 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | REDUCE r45: Soma -> Soma - Produto
+132 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Soma 44 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | REDUCE r43: Relacao -> Soma
+133 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Relacao 43 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | REDUCE r38: Igualdade -> Relacao
+134 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Igualdade 39 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | REDUCE r35: E -> Igualdade
+135 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 E 37 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | REDUCE r33: Ou -> E
+136 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Ou 40 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | REDUCE r29: Expr -> Ou
+137 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 id 20 = 31 Expr 56 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | REDUCE r15: Atribuicao -> id = Expr
+138 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 Atribuicao 9 | ; } else { id = id + num_real ; } while ( id > num_int ... (30 tokens restantes) | SHIFT s26: ';'
+139 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 Atribuicao 9 ; 26 | } else { id = id + num_real ; } while ( id > num_int ) ... (29 tokens restantes) | REDUCE r4: Comando -> Atribuicao ;
+140 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 Comando 11 | } else { id = id + num_real ; } while ( id > num_int ) ... (29 tokens restantes) | REDUCE r30: Lista -> Lista Comando
+141 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 | } else { id = id + num_real ; } while ( id > num_int ) ... (29 tokens restantes) | SHIFT s25: '}'
+142 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 { 7 Lista 8 } 25 | else { id = id + num_real ; } while ( id > num_int ) { ... (28 tokens restantes) | REDUCE r2: Bloco -> { Lista }
+143 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 | else { id = id + num_real ; } while ( id > num_int ) { ... (28 tokens restantes) | SHIFT s104: 'else'
+144 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 | { id = id + num_real ; } while ( id > num_int ) { id ... (27 tokens restantes) | SHIFT s7: '{'
+145 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 | id = id + num_real ; } while ( id > num_int ) { id = ... (26 tokens restantes) | REDUCE r31: Lista -> ε
+146 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 | id = id + num_real ; } while ( id > num_int ) { id = ... (26 tokens restantes) | SHIFT s20: 'total'
+147 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 | = id + num_real ; } while ( id > num_int ) { id = id ... (25 tokens restantes) | SHIFT s31: '='
+148 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 | id + num_real ; } while ( id > num_int ) { id = id - ... (24 tokens restantes) | SHIFT s46: 'total'
+149 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 id 46 | + num_real ; } while ( id > num_int ) { id = id - num_int ... (23 tokens restantes) | REDUCE r55: Primario -> id
+150 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Primario 41 | + num_real ; } while ( id > num_int ) { id = id - num_int ... (23 tokens restantes) | REDUCE r54: Unario -> Primario
+151 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Unario 45 | + num_real ; } while ( id > num_int ) { id = id - num_int ... (23 tokens restantes) | REDUCE r50: Produto -> Unario
+152 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Produto 42 | + num_real ; } while ( id > num_int ) { id = id - num_int ... (23 tokens restantes) | REDUCE r46: Soma -> Produto
+153 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Soma 44 | + num_real ; } while ( id > num_int ) { id = id - num_int ... (23 tokens restantes) | SHIFT s74: '+'
+154 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Soma 44 + 74 | num_real ; } while ( id > num_int ) { id = id - num_int ; ... (22 tokens restantes) | SHIFT s48: '2.0'
+155 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Soma 44 + 74 num_real 48 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | REDUCE r57: Primario -> num_real
+156 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Soma 44 + 74 Primario 41 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | REDUCE r54: Unario -> Primario
+157 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Soma 44 + 74 Unario 45 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | REDUCE r50: Produto -> Unario
+158 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Soma 44 + 74 Produto 93 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | REDUCE r44: Soma -> Soma + Produto
+159 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Soma 44 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | REDUCE r43: Relacao -> Soma
+160 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Relacao 43 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | REDUCE r38: Igualdade -> Relacao
+161 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Igualdade 39 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | REDUCE r35: E -> Igualdade
+162 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 E 37 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | REDUCE r33: Ou -> E
+163 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Ou 40 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | REDUCE r29: Expr -> Ou
+164 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 id 20 = 31 Expr 56 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | REDUCE r15: Atribuicao -> id = Expr
+165 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 Atribuicao 9 | ; } while ( id > num_int ) { id = id - num_int ; } ... (21 tokens restantes) | SHIFT s26: ';'
+166 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 Atribuicao 9 ; 26 | } while ( id > num_int ) { id = id - num_int ; } return ... (20 tokens restantes) | REDUCE r4: Comando -> Atribuicao ;
+167 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 Comando 11 | } while ( id > num_int ) { id = id - num_int ; } return ... (20 tokens restantes) | REDUCE r30: Lista -> Lista Comando
+168 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 | } while ( id > num_int ) { id = id - num_int ; } return ... (20 tokens restantes) | SHIFT s25: '}'
+169 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 { 7 Lista 8 } 25 | while ( id > num_int ) { id = id - num_int ; } return num_int ... (19 tokens restantes) | REDUCE r2: Bloco -> { Lista }
+170 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 else 104 Bloco 108 | while ( id > num_int ) { id = id - num_int ; } return num_int ... (19 tokens restantes) | REDUCE r17: Senao -> else Bloco
+171 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 if 21 ( 32 Expr 57 ) 80 Bloco 99 Senao 103 | while ( id > num_int ) { id = id - num_int ; } return num_int ... (19 tokens restantes) | REDUCE r16: Condicional -> if ( Expr ) Bloco Senao
+172 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Condicional 12 | while ( id > num_int ) { id = id - num_int ; } return num_int ... (19 tokens restantes) | REDUCE r5: Comando -> Condicional
+173 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Comando 11 | while ( id > num_int ) { id = id - num_int ; } return num_int ... (19 tokens restantes) | REDUCE r30: Lista -> Lista Comando
+174 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 | while ( id > num_int ) { id = id - num_int ; } return num_int ... (19 tokens restantes) | SHIFT s24: 'while'
+175 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 | ( id > num_int ) { id = id - num_int ; } return num_int ; ... (18 tokens restantes) | SHIFT s49: '('
+176 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 | id > num_int ) { id = id - num_int ; } return num_int ; } ... (17 tokens restantes) | SHIFT s46: 'quantidade'
+177 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 id 46 | > num_int ) { id = id - num_int ; } return num_int ; } $ | REDUCE r55: Primario -> id
+178 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Primario 41 | > num_int ) { id = id - num_int ; } return num_int ; } $ | REDUCE r54: Unario -> Primario
+179 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Unario 45 | > num_int ) { id = id - num_int ; } return num_int ; } $ | REDUCE r50: Produto -> Unario
+180 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Produto 42 | > num_int ) { id = id - num_int ; } return num_int ; } $ | REDUCE r46: Soma -> Produto
+181 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Soma 44 | > num_int ) { id = id - num_int ; } return num_int ; } $ | REDUCE r43: Relacao -> Soma
+182 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Relacao 43 | > num_int ) { id = id - num_int ; } return num_int ; } $ | SHIFT s72: '>'
+183 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Relacao 43 > 72 | num_int ) { id = id - num_int ; } return num_int ; } $ | SHIFT s47: '0'
+184 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Relacao 43 > 72 num_int 47 | ) { id = id - num_int ; } return num_int ; } $ | REDUCE r56: Primario -> num_int
+185 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Relacao 43 > 72 Primario 41 | ) { id = id - num_int ; } return num_int ; } $ | REDUCE r54: Unario -> Primario
+186 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Relacao 43 > 72 Unario 45 | ) { id = id - num_int ; } return num_int ; } $ | REDUCE r50: Produto -> Unario
+187 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Relacao 43 > 72 Produto 42 | ) { id = id - num_int ; } return num_int ; } $ | REDUCE r46: Soma -> Produto
+188 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Relacao 43 > 72 Soma 91 | ) { id = id - num_int ; } return num_int ; } $ | REDUCE r41: Relacao -> Relacao > Soma
+189 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Relacao 43 | ) { id = id - num_int ; } return num_int ; } $ | REDUCE r38: Igualdade -> Relacao
+190 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Igualdade 39 | ) { id = id - num_int ; } return num_int ; } $ | REDUCE r35: E -> Igualdade
+191 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 E 37 | ) { id = id - num_int ; } return num_int ; } $ | REDUCE r33: Ou -> E
+192 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Ou 40 | ) { id = id - num_int ; } return num_int ; } $ | REDUCE r29: Expr -> Ou
+193 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 | ) { id = id - num_int ; } return num_int ; } $ | SHIFT s95: ')'
+194 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 | { id = id - num_int ; } return num_int ; } $ | SHIFT s7: '{'
+195 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 | id = id - num_int ; } return num_int ; } $ | REDUCE r31: Lista -> ε
+196 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 | id = id - num_int ; } return num_int ; } $ | SHIFT s20: 'quantidade'
+197 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 | = id - num_int ; } return num_int ; } $ | SHIFT s31: '='
+198 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 | id - num_int ; } return num_int ; } $ | SHIFT s46: 'quantidade'
+199 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 id 46 | - num_int ; } return num_int ; } $ | REDUCE r55: Primario -> id
+200 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Primario 41 | - num_int ; } return num_int ; } $ | REDUCE r54: Unario -> Primario
+201 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Unario 45 | - num_int ; } return num_int ; } $ | REDUCE r50: Produto -> Unario
+202 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Produto 42 | - num_int ; } return num_int ; } $ | REDUCE r46: Soma -> Produto
+203 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Soma 44 | - num_int ; } return num_int ; } $ | SHIFT s75: '-'
+204 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Soma 44 - 75 | num_int ; } return num_int ; } $ | SHIFT s47: '1'
+205 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Soma 44 - 75 num_int 47 | ; } return num_int ; } $ | REDUCE r56: Primario -> num_int
+206 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Soma 44 - 75 Primario 41 | ; } return num_int ; } $ | REDUCE r54: Unario -> Primario
+207 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Soma 44 - 75 Unario 45 | ; } return num_int ; } $ | REDUCE r50: Produto -> Unario
+208 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Soma 44 - 75 Produto 94 | ; } return num_int ; } $ | REDUCE r45: Soma -> Soma - Produto
+209 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Soma 44 | ; } return num_int ; } $ | REDUCE r43: Relacao -> Soma
+210 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Relacao 43 | ; } return num_int ; } $ | REDUCE r38: Igualdade -> Relacao
+211 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Igualdade 39 | ; } return num_int ; } $ | REDUCE r35: E -> Igualdade
+212 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 E 37 | ; } return num_int ; } $ | REDUCE r33: Ou -> E
+213 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Ou 40 | ; } return num_int ; } $ | REDUCE r29: Expr -> Ou
+214 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 id 20 = 31 Expr 56 | ; } return num_int ; } $ | REDUCE r15: Atribuicao -> id = Expr
+215 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 Atribuicao 9 | ; } return num_int ; } $ | SHIFT s26: ';'
+216 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 Atribuicao 9 ; 26 | } return num_int ; } $ | REDUCE r4: Comando -> Atribuicao ;
+217 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 Comando 11 | } return num_int ; } $ | REDUCE r30: Lista -> Lista Comando
+218 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 | } return num_int ; } $ | SHIFT s25: '}'
+219 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 { 7 Lista 8 } 25 | return num_int ; } $ | REDUCE r2: Bloco -> { Lista }
+220 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 while 24 ( 49 Expr 76 ) 95 Bloco 100 | return num_int ; } $ | REDUCE r19: Repeticao -> while ( Expr ) Bloco
+221 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Repeticao 14 | return num_int ; } $ | REDUCE r6: Comando -> Repeticao
+222 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Comando 11 | return num_int ; } $ | REDUCE r30: Lista -> Lista Comando
+223 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 | return num_int ; } $ | SHIFT s23: 'return'
+224 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 | num_int ; } $ | SHIFT s47: '0'
+225 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 num_int 47 | ; } $ | REDUCE r56: Primario -> num_int
+226 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 Primario 41 | ; } $ | REDUCE r54: Unario -> Primario
+227 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 Unario 45 | ; } $ | REDUCE r50: Produto -> Unario
+228 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 Produto 42 | ; } $ | REDUCE r46: Soma -> Produto
+229 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 Soma 44 | ; } $ | REDUCE r43: Relacao -> Soma
+230 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 Relacao 43 | ; } $ | REDUCE r38: Igualdade -> Relacao
+231 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 Igualdade 39 | ; } $ | REDUCE r35: E -> Igualdade
+232 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 E 37 | ; } $ | REDUCE r33: Ou -> E
+233 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 Ou 40 | ; } $ | REDUCE r29: Expr -> Ou
+234 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 Expr 38 | ; } $ | SHIFT s63: ';'
+235 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 return 23 Expr 38 ; 63 | } $ | REDUCE r7: Comando -> return Expr ;
+236 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 Comando 11 | } $ | REDUCE r30: Lista -> Lista Comando
+237 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 | } $ | SHIFT s25: '}'
+238 | 0 int 2 main 3 ( 4 ) 5 { 7 Lista 8 } 25 | $ | REDUCE r2: Bloco -> { Lista }
+239 | 0 int 2 main 3 ( 4 ) 5 Bloco 6 | $ | REDUCE r1: Programa -> int main ( ) Bloco
+240 | 0 Programa 1 | $ | ACEITAR
+
+Programa aceito pelo SLR(1).

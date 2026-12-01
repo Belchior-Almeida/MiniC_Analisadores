@@ -1,0 +1,70 @@
+GRAMÁTICA LL(1)
+Inicial: Programa
+Não terminais: Atribuicao Bloco Comando Condicional Declaracao E EResto Expr Igualdade IgualdadeResto Inicializacao Lista Ou OuResto ParaCondicao ParaInicio ParaPasso Primario Produto ProdutoResto Programa Relacao RelacaoResto Repeticao Senao Soma SomaResto Tipo Unario
+Terminais: ! != % && ( ) * + - / ; < <= = == > >= do double else float for id if int main num_int num_real return while { || }
+Vazio: ε; marcador de fim: $
+
+p1: Programa -> int main ( ) Bloco
+p2: Bloco -> { Lista }
+p3: Comando -> Declaracao ;
+p4: Comando -> Atribuicao ;
+p5: Comando -> Condicional
+p6: Comando -> Repeticao
+p7: Comando -> return Expr ;
+p8: Comando -> Bloco
+p9: Declaracao -> Tipo id Inicializacao
+p10: Tipo -> int
+p11: Tipo -> float
+p12: Tipo -> double
+p13: Inicializacao -> = Expr
+p14: Inicializacao -> ε
+p15: Atribuicao -> id = Expr
+p16: Condicional -> if ( Expr ) Bloco Senao
+p17: Senao -> else Bloco
+p18: Senao -> ε
+p19: Repeticao -> while ( Expr ) Bloco
+p20: Repeticao -> do Bloco while ( Expr ) ;
+p21: Repeticao -> for ( ParaInicio ; ParaCondicao ; ParaPasso ) Bloco
+p22: ParaInicio -> Declaracao
+p23: ParaInicio -> Atribuicao
+p24: ParaInicio -> ε
+p25: ParaCondicao -> Expr
+p26: ParaCondicao -> ε
+p27: ParaPasso -> Atribuicao
+p28: ParaPasso -> ε
+p29: Expr -> Ou
+p30: Lista -> Comando Lista
+p31: Lista -> ε
+p32: Ou -> E OuResto
+p33: OuResto -> || E OuResto
+p34: OuResto -> ε
+p35: E -> Igualdade EResto
+p36: EResto -> && Igualdade EResto
+p37: EResto -> ε
+p38: Igualdade -> Relacao IgualdadeResto
+p39: IgualdadeResto -> == Relacao IgualdadeResto
+p40: IgualdadeResto -> != Relacao IgualdadeResto
+p41: IgualdadeResto -> ε
+p42: Relacao -> Soma RelacaoResto
+p43: RelacaoResto -> < Soma RelacaoResto
+p44: RelacaoResto -> <= Soma RelacaoResto
+p45: RelacaoResto -> > Soma RelacaoResto
+p46: RelacaoResto -> >= Soma RelacaoResto
+p47: RelacaoResto -> ε
+p48: Soma -> Produto SomaResto
+p49: SomaResto -> + Produto SomaResto
+p50: SomaResto -> - Produto SomaResto
+p51: SomaResto -> ε
+p52: Produto -> Unario ProdutoResto
+p53: ProdutoResto -> * Unario ProdutoResto
+p54: ProdutoResto -> / Unario ProdutoResto
+p55: ProdutoResto -> % Unario ProdutoResto
+p56: ProdutoResto -> ε
+p57: Unario -> ! Unario
+p58: Unario -> - Unario
+p59: Unario -> + Unario
+p60: Unario -> Primario
+p61: Primario -> id
+p62: Primario -> num_int
+p63: Primario -> num_real
+p64: Primario -> ( Expr )

@@ -1,0 +1,174 @@
+TABELA LL(1) - células preenchidas; demais células indicam erro
+M[Atribuicao, id] = p15: Atribuicao -> id = Expr
+M[Bloco, {] = p2: Bloco -> { Lista }
+M[Comando, do] = p6: Comando -> Repeticao
+M[Comando, double] = p3: Comando -> Declaracao ;
+M[Comando, float] = p3: Comando -> Declaracao ;
+M[Comando, for] = p6: Comando -> Repeticao
+M[Comando, id] = p4: Comando -> Atribuicao ;
+M[Comando, if] = p5: Comando -> Condicional
+M[Comando, int] = p3: Comando -> Declaracao ;
+M[Comando, return] = p7: Comando -> return Expr ;
+M[Comando, while] = p6: Comando -> Repeticao
+M[Comando, {] = p8: Comando -> Bloco
+M[Condicional, if] = p16: Condicional -> if ( Expr ) Bloco Senao
+M[Declaracao, double] = p9: Declaracao -> Tipo id Inicializacao
+M[Declaracao, float] = p9: Declaracao -> Tipo id Inicializacao
+M[Declaracao, int] = p9: Declaracao -> Tipo id Inicializacao
+M[E, !] = p35: E -> Igualdade EResto
+M[E, (] = p35: E -> Igualdade EResto
+M[E, +] = p35: E -> Igualdade EResto
+M[E, -] = p35: E -> Igualdade EResto
+M[E, id] = p35: E -> Igualdade EResto
+M[E, num_int] = p35: E -> Igualdade EResto
+M[E, num_real] = p35: E -> Igualdade EResto
+M[EResto, &&] = p36: EResto -> && Igualdade EResto
+M[EResto, )] = p37: EResto -> ε
+M[EResto, ;] = p37: EResto -> ε
+M[EResto, ||] = p37: EResto -> ε
+M[Expr, !] = p29: Expr -> Ou
+M[Expr, (] = p29: Expr -> Ou
+M[Expr, +] = p29: Expr -> Ou
+M[Expr, -] = p29: Expr -> Ou
+M[Expr, id] = p29: Expr -> Ou
+M[Expr, num_int] = p29: Expr -> Ou
+M[Expr, num_real] = p29: Expr -> Ou
+M[Igualdade, !] = p38: Igualdade -> Relacao IgualdadeResto
+M[Igualdade, (] = p38: Igualdade -> Relacao IgualdadeResto
+M[Igualdade, +] = p38: Igualdade -> Relacao IgualdadeResto
+M[Igualdade, -] = p38: Igualdade -> Relacao IgualdadeResto
+M[Igualdade, id] = p38: Igualdade -> Relacao IgualdadeResto
+M[Igualdade, num_int] = p38: Igualdade -> Relacao IgualdadeResto
+M[Igualdade, num_real] = p38: Igualdade -> Relacao IgualdadeResto
+M[IgualdadeResto, !=] = p40: IgualdadeResto -> != Relacao IgualdadeResto
+M[IgualdadeResto, &&] = p41: IgualdadeResto -> ε
+M[IgualdadeResto, )] = p41: IgualdadeResto -> ε
+M[IgualdadeResto, ;] = p41: IgualdadeResto -> ε
+M[IgualdadeResto, ==] = p39: IgualdadeResto -> == Relacao IgualdadeResto
+M[IgualdadeResto, ||] = p41: IgualdadeResto -> ε
+M[Inicializacao, ;] = p14: Inicializacao -> ε
+M[Inicializacao, =] = p13: Inicializacao -> = Expr
+M[Lista, do] = p30: Lista -> Comando Lista
+M[Lista, double] = p30: Lista -> Comando Lista
+M[Lista, float] = p30: Lista -> Comando Lista
+M[Lista, for] = p30: Lista -> Comando Lista
+M[Lista, id] = p30: Lista -> Comando Lista
+M[Lista, if] = p30: Lista -> Comando Lista
+M[Lista, int] = p30: Lista -> Comando Lista
+M[Lista, return] = p30: Lista -> Comando Lista
+M[Lista, while] = p30: Lista -> Comando Lista
+M[Lista, {] = p30: Lista -> Comando Lista
+M[Lista, }] = p31: Lista -> ε
+M[Ou, !] = p32: Ou -> E OuResto
+M[Ou, (] = p32: Ou -> E OuResto
+M[Ou, +] = p32: Ou -> E OuResto
+M[Ou, -] = p32: Ou -> E OuResto
+M[Ou, id] = p32: Ou -> E OuResto
+M[Ou, num_int] = p32: Ou -> E OuResto
+M[Ou, num_real] = p32: Ou -> E OuResto
+M[OuResto, )] = p34: OuResto -> ε
+M[OuResto, ;] = p34: OuResto -> ε
+M[OuResto, ||] = p33: OuResto -> || E OuResto
+M[ParaCondicao, !] = p25: ParaCondicao -> Expr
+M[ParaCondicao, (] = p25: ParaCondicao -> Expr
+M[ParaCondicao, +] = p25: ParaCondicao -> Expr
+M[ParaCondicao, -] = p25: ParaCondicao -> Expr
+M[ParaCondicao, ;] = p26: ParaCondicao -> ε
+M[ParaCondicao, id] = p25: ParaCondicao -> Expr
+M[ParaCondicao, num_int] = p25: ParaCondicao -> Expr
+M[ParaCondicao, num_real] = p25: ParaCondicao -> Expr
+M[ParaInicio, ;] = p24: ParaInicio -> ε
+M[ParaInicio, double] = p22: ParaInicio -> Declaracao
+M[ParaInicio, float] = p22: ParaInicio -> Declaracao
+M[ParaInicio, id] = p23: ParaInicio -> Atribuicao
+M[ParaInicio, int] = p22: ParaInicio -> Declaracao
+M[ParaPasso, )] = p28: ParaPasso -> ε
+M[ParaPasso, id] = p27: ParaPasso -> Atribuicao
+M[Primario, (] = p64: Primario -> ( Expr )
+M[Primario, id] = p61: Primario -> id
+M[Primario, num_int] = p62: Primario -> num_int
+M[Primario, num_real] = p63: Primario -> num_real
+M[Produto, !] = p52: Produto -> Unario ProdutoResto
+M[Produto, (] = p52: Produto -> Unario ProdutoResto
+M[Produto, +] = p52: Produto -> Unario ProdutoResto
+M[Produto, -] = p52: Produto -> Unario ProdutoResto
+M[Produto, id] = p52: Produto -> Unario ProdutoResto
+M[Produto, num_int] = p52: Produto -> Unario ProdutoResto
+M[Produto, num_real] = p52: Produto -> Unario ProdutoResto
+M[ProdutoResto, !=] = p56: ProdutoResto -> ε
+M[ProdutoResto, %] = p55: ProdutoResto -> % Unario ProdutoResto
+M[ProdutoResto, &&] = p56: ProdutoResto -> ε
+M[ProdutoResto, )] = p56: ProdutoResto -> ε
+M[ProdutoResto, *] = p53: ProdutoResto -> * Unario ProdutoResto
+M[ProdutoResto, +] = p56: ProdutoResto -> ε
+M[ProdutoResto, -] = p56: ProdutoResto -> ε
+M[ProdutoResto, /] = p54: ProdutoResto -> / Unario ProdutoResto
+M[ProdutoResto, ;] = p56: ProdutoResto -> ε
+M[ProdutoResto, <] = p56: ProdutoResto -> ε
+M[ProdutoResto, <=] = p56: ProdutoResto -> ε
+M[ProdutoResto, ==] = p56: ProdutoResto -> ε
+M[ProdutoResto, >] = p56: ProdutoResto -> ε
+M[ProdutoResto, >=] = p56: ProdutoResto -> ε
+M[ProdutoResto, ||] = p56: ProdutoResto -> ε
+M[Programa, int] = p1: Programa -> int main ( ) Bloco
+M[Relacao, !] = p42: Relacao -> Soma RelacaoResto
+M[Relacao, (] = p42: Relacao -> Soma RelacaoResto
+M[Relacao, +] = p42: Relacao -> Soma RelacaoResto
+M[Relacao, -] = p42: Relacao -> Soma RelacaoResto
+M[Relacao, id] = p42: Relacao -> Soma RelacaoResto
+M[Relacao, num_int] = p42: Relacao -> Soma RelacaoResto
+M[Relacao, num_real] = p42: Relacao -> Soma RelacaoResto
+M[RelacaoResto, !=] = p47: RelacaoResto -> ε
+M[RelacaoResto, &&] = p47: RelacaoResto -> ε
+M[RelacaoResto, )] = p47: RelacaoResto -> ε
+M[RelacaoResto, ;] = p47: RelacaoResto -> ε
+M[RelacaoResto, <] = p43: RelacaoResto -> < Soma RelacaoResto
+M[RelacaoResto, <=] = p44: RelacaoResto -> <= Soma RelacaoResto
+M[RelacaoResto, ==] = p47: RelacaoResto -> ε
+M[RelacaoResto, >] = p45: RelacaoResto -> > Soma RelacaoResto
+M[RelacaoResto, >=] = p46: RelacaoResto -> >= Soma RelacaoResto
+M[RelacaoResto, ||] = p47: RelacaoResto -> ε
+M[Repeticao, do] = p20: Repeticao -> do Bloco while ( Expr ) ;
+M[Repeticao, for] = p21: Repeticao -> for ( ParaInicio ; ParaCondicao ; ParaPasso ) Bloco
+M[Repeticao, while] = p19: Repeticao -> while ( Expr ) Bloco
+M[Senao, do] = p18: Senao -> ε
+M[Senao, double] = p18: Senao -> ε
+M[Senao, else] = p17: Senao -> else Bloco
+M[Senao, float] = p18: Senao -> ε
+M[Senao, for] = p18: Senao -> ε
+M[Senao, id] = p18: Senao -> ε
+M[Senao, if] = p18: Senao -> ε
+M[Senao, int] = p18: Senao -> ε
+M[Senao, return] = p18: Senao -> ε
+M[Senao, while] = p18: Senao -> ε
+M[Senao, {] = p18: Senao -> ε
+M[Senao, }] = p18: Senao -> ε
+M[Soma, !] = p48: Soma -> Produto SomaResto
+M[Soma, (] = p48: Soma -> Produto SomaResto
+M[Soma, +] = p48: Soma -> Produto SomaResto
+M[Soma, -] = p48: Soma -> Produto SomaResto
+M[Soma, id] = p48: Soma -> Produto SomaResto
+M[Soma, num_int] = p48: Soma -> Produto SomaResto
+M[Soma, num_real] = p48: Soma -> Produto SomaResto
+M[SomaResto, !=] = p51: SomaResto -> ε
+M[SomaResto, &&] = p51: SomaResto -> ε
+M[SomaResto, )] = p51: SomaResto -> ε
+M[SomaResto, +] = p49: SomaResto -> + Produto SomaResto
+M[SomaResto, -] = p50: SomaResto -> - Produto SomaResto
+M[SomaResto, ;] = p51: SomaResto -> ε
+M[SomaResto, <] = p51: SomaResto -> ε
+M[SomaResto, <=] = p51: SomaResto -> ε
+M[SomaResto, ==] = p51: SomaResto -> ε
+M[SomaResto, >] = p51: SomaResto -> ε
+M[SomaResto, >=] = p51: SomaResto -> ε
+M[SomaResto, ||] = p51: SomaResto -> ε
+M[Tipo, double] = p12: Tipo -> double
+M[Tipo, float] = p11: Tipo -> float
+M[Tipo, int] = p10: Tipo -> int
+M[Unario, !] = p57: Unario -> ! Unario
+M[Unario, (] = p60: Unario -> Primario
+M[Unario, +] = p59: Unario -> + Unario
+M[Unario, -] = p58: Unario -> - Unario
+M[Unario, id] = p60: Unario -> Primario
+M[Unario, num_int] = p60: Unario -> Primario
+M[Unario, num_real] = p60: Unario -> Primario

@@ -1,0 +1,88 @@
+FIRST E FOLLOW - LL(1)
+Atribuicao
+  FIRST = { id }
+  FOLLOW = { ), ; }
+Bloco
+  FIRST = { { }
+  FOLLOW = { $, do, double, else, float, for, id, if, int, return, while, {, } }
+Comando
+  FIRST = { do, double, float, for, id, if, int, return, while, { }
+  FOLLOW = { do, double, float, for, id, if, int, return, while, {, } }
+Condicional
+  FIRST = { if }
+  FOLLOW = { do, double, float, for, id, if, int, return, while, {, } }
+Declaracao
+  FIRST = { double, float, int }
+  FOLLOW = { ; }
+E
+  FIRST = { !, (, +, -, id, num_int, num_real }
+  FOLLOW = { ), ;, || }
+EResto
+  FIRST = { &&, ε }
+  FOLLOW = { ), ;, || }
+Expr
+  FIRST = { !, (, +, -, id, num_int, num_real }
+  FOLLOW = { ), ; }
+Igualdade
+  FIRST = { !, (, +, -, id, num_int, num_real }
+  FOLLOW = { &&, ), ;, || }
+IgualdadeResto
+  FIRST = { !=, ==, ε }
+  FOLLOW = { &&, ), ;, || }
+Inicializacao
+  FIRST = { =, ε }
+  FOLLOW = { ; }
+Lista
+  FIRST = { do, double, float, for, id, if, int, return, while, {, ε }
+  FOLLOW = { } }
+Ou
+  FIRST = { !, (, +, -, id, num_int, num_real }
+  FOLLOW = { ), ; }
+OuResto
+  FIRST = { ||, ε }
+  FOLLOW = { ), ; }
+ParaCondicao
+  FIRST = { !, (, +, -, id, num_int, num_real, ε }
+  FOLLOW = { ; }
+ParaInicio
+  FIRST = { double, float, id, int, ε }
+  FOLLOW = { ; }
+ParaPasso
+  FIRST = { id, ε }
+  FOLLOW = { ) }
+Primario
+  FIRST = { (, id, num_int, num_real }
+  FOLLOW = { !=, %, &&, ), *, +, -, /, ;, <, <=, ==, >, >=, || }
+Produto
+  FIRST = { !, (, +, -, id, num_int, num_real }
+  FOLLOW = { !=, &&, ), +, -, ;, <, <=, ==, >, >=, || }
+ProdutoResto
+  FIRST = { %, *, /, ε }
+  FOLLOW = { !=, &&, ), +, -, ;, <, <=, ==, >, >=, || }
+Programa
+  FIRST = { int }
+  FOLLOW = { $ }
+Relacao
+  FIRST = { !, (, +, -, id, num_int, num_real }
+  FOLLOW = { !=, &&, ), ;, ==, || }
+RelacaoResto
+  FIRST = { <, <=, >, >=, ε }
+  FOLLOW = { !=, &&, ), ;, ==, || }
+Repeticao
+  FIRST = { do, for, while }
+  FOLLOW = { do, double, float, for, id, if, int, return, while, {, } }
+Senao
+  FIRST = { else, ε }
+  FOLLOW = { do, double, float, for, id, if, int, return, while, {, } }
+Soma
+  FIRST = { !, (, +, -, id, num_int, num_real }
+  FOLLOW = { !=, &&, ), ;, <, <=, ==, >, >=, || }
+SomaResto
+  FIRST = { +, -, ε }
+  FOLLOW = { !=, &&, ), ;, <, <=, ==, >, >=, || }
+Tipo
+  FIRST = { double, float, int }
+  FOLLOW = { id }
+Unario
+  FIRST = { !, (, +, -, id, num_int, num_real }
+  FOLLOW = { !=, %, &&, ), *, +, -, /, ;, <, <=, ==, >, >=, || }
